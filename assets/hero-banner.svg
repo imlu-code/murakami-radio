@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-label="村上RADIO 原创插画:左侧手绘刊头,右侧是电唱机、老收音机与睡在唱片上的猫">
+  <!-- ================= 纸底 ================= -->
+  <rect width="1600" height="700" fill="#f4ecd8"/>
+  <!-- 手撒纸屑 -->
+  <g fill="#40372f" opacity=".07">
+    <circle cx="120" cy="640" r="2"/><circle cx="360" cy="60" r="2"/><circle cx="700" cy="120" r="1.6"/>
+    <circle cx="900" cy="70" r="2"/><circle cx="1180" cy="60" r="1.6"/><circle cx="1520" cy="70" r="2"/>
+    <circle cx="1560" cy="330" r="1.6"/><circle cx="860" cy="620" r="1.6"/><circle cx="1080" cy="650" r="2"/>
+    <circle cx="1330" cy="620" r="1.6"/><circle cx="240" cy="470" r="1.6"/><circle cx="760" cy="360" r="2"/>
+    <circle cx="820" cy="180" r="1.6"/>
+  </g>
+
+  <!-- ================= 刊头 ================= -->
+  <!-- 缎带 -->
+  <g transform="rotate(-1.4 400 95)">
+    <path d="M168 64 C320 52 480 54 634 66 L618 96 L634 126 C480 114 320 112 166 124 L182 94 Z"
+          fill="#fbf7ea" stroke="#40372f" stroke-width="3.5" stroke-linejoin="round"/>
+    <text x="401" y="104" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"
+          font-weight="700" font-size="24" letter-spacing="4" fill="#40372f">MURAKAMI HARUKI</text>
+  </g>
+
+  <!-- 村(笔触) -->
+  <g stroke="#40372f" stroke-linecap="round" fill="none">
+    <path d="M190 126 C186 204 184 306 180 448" stroke-width="30"/>
+    <path d="M106 214 C152 208 226 206 268 204" stroke-width="29"/>
+    <path d="M179 228 C161 272 139 314 114 346" stroke-width="25"/>
+    <path d="M181 228 C197 272 221 308 246 342" stroke-width="25"/>
+    <path d="M286 182 C320 176 360 174 402 174" stroke-width="28"/>
+    <path d="M344 176 C341 260 339 344 337 434 C336 444 328 450 314 448" stroke-width="30"/>
+    <path d="M378 262 C386 248 394 238 404 228" stroke-width="21"/>
+  </g>
+  <!-- 上(笔触) -->
+  <g stroke="#40372f" stroke-linecap="round" fill="none">
+    <path d="M514 154 C512 188 510 216 508 246" stroke-width="32"/>
+    <path d="M434 254 C522 248 622 246 718 244" stroke-width="32"/>
+    <path d="M648 248 C646 318 644 392 642 456" stroke-width="32"/>
+  </g>
+
+  <!-- RADIO -->
+  <circle cx="660" cy="556" r="80" fill="#ddab63" opacity=".92"/>
+  <g fill="#40372f" stroke="#40372f" stroke-width="4" stroke-linejoin="round">
+    <g transform="rotate(-1.6 160 530)">
+      <path fill-rule="evenodd" d="M102 618 C100 560 100 502 104 452 C130 446 172 446 194 458 C216 470 222 500 210 524 C202 540 188 548 172 551 L206 616 L168 618 L142 560 L138 618 Z
+        M144 482 C158 478 178 482 188 494 C196 504 192 518 178 522 C164 525 150 522 144 518 Z"/>
+    </g>
+    <g transform="rotate(1.2 295 530)">
+      <path fill-rule="evenodd" d="M296 448 C308 448 316 456 322 472 L352 616 L318 616 L308 568 L272 568 L262 616 L232 616 L268 470 C274 456 286 448 296 448 Z
+        M296 496 L306 538 L286 538 Z"/>
+    </g>
+    <g transform="rotate(-1 440 530)">
+      <path fill-rule="evenodd" d="M384 452 C420 444 456 448 476 466 C496 486 502 538 490 566 C478 592 448 608 420 612 L386 618 C384 562 384 506 384 452 Z
+        M424 486 C446 480 462 494 466 518 C470 544 460 566 444 576 C434 582 424 584 418 582 L418 490 Z"/>
+    </g>
+    <g transform="rotate(2 534 530)">
+      <path d="M524 452 L548 450 L546 618 L522 618 Z"/>
+    </g>
+    <g transform="rotate(-1.4 638 530)">
+      <path fill-rule="evenodd" d="M638 448 C588 448 566 488 566 534 C566 580 592 618 640 618 C688 618 710 578 709 532 C708 486 688 448 638 448 Z
+        M638 486 C614 486 604 508 604 532 C604 558 618 580 640 580 C662 580 672 556 671 530 C670 506 660 486 638 486 Z"/>
+    </g>
+  </g>
+  <!-- 小星点缀 -->
+  <path d="M556 424 C558 430 560 432 566 434 C560 436 558 438 556 444 C554 438 552 436 546 434 C552 432 554 430 556 424 Z" fill="#cf4f2e"/>
+  <g stroke="#40372f" stroke-width="3" stroke-linecap="round">
+    <path d="M224 414 v12 M218 420 h12"/>
+  </g>
+
+  <!-- 左下小注 -->
+  <text x="106" y="664" font-family="'SF Mono',Menlo,ui-monospace,monospace" font-size="15"
+        letter-spacing="2.5" fill="#8a7a63">TOKYO FM · 80.0MHz · JFN 38 STATIONS · SINCE 2018</text>
+
+  <!-- ================= 右侧:电台一角 ================= -->
+  <!-- 背景大圆 -->
+  <circle cx="1230" cy="250" r="205" fill="#ddab63" opacity=".18"/>
+  <!-- 地线 -->
+  <path d="M818 648 C1000 642 1300 644 1576 640" fill="none" stroke="#40372f" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 桌子 -->
+  <g stroke="#40372f" stroke-width="4" stroke-linejoin="round">
+    <path d="M902 542 C901 574 901 612 903 648 L921 648 C919 612 919 574 920 542 Z" fill="#fbf7ea"/>
+    <path d="M1500 542 C1499 574 1499 612 1501 648 L1519 648 C1517 612 1517 574 1518 542 Z" fill="#fbf7ea"/>
+    <path d="M876 522 C1100 516 1350 516 1552 520 C1556 528 1556 536 1552 542 C1340 546 1100 546 878 542 C874 536 874 528 876 522 Z" fill="#a97c50"/>
+  </g>
+
+  <!-- 老收音机 -->
+  <g>
+    <path d="M948 390 C944 352 940 322 926 294" fill="none" stroke="#40372f" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="924" cy="290" r="6" fill="#cf4f2e" stroke="#40372f" stroke-width="2"/>
+    <path d="M906 394 C960 390 1010 390 1050 394 C1060 396 1064 404 1064 416 L1064 494 C1064 506 1058 512 1046 514 C998 518 944 518 908 514 C896 512 892 506 892 494 L892 416 C892 404 896 396 906 394 Z"
+          fill="#ddab63" stroke="#40372f" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="948" cy="450" r="36" fill="#fbf7ea" stroke="#40372f" stroke-width="3.5"/>
+    <circle cx="948" cy="450" r="25" fill="none" stroke="#40372f" stroke-width="2.4" opacity=".8"/>
+    <circle cx="948" cy="450" r="15" fill="none" stroke="#40372f" stroke-width="2.2" opacity=".8"/>
+    <circle cx="948" cy="450" r="6" fill="none" stroke="#40372f" stroke-width="2" opacity=".8"/>
+    <rect x="1002" y="428" width="48" height="26" rx="5" fill="#fbf7ea" stroke="#40372f" stroke-width="3"/>
+    <path d="M1032 431 L1030 451" stroke="#cf4f2e" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="1014" cy="482" r="9" fill="#fbf7ea" stroke="#40372f" stroke-width="3"/>
+    <path d="M1014 476 L1014 482" stroke="#40372f" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1040" cy="482" r="9" fill="#fbf7ea" stroke="#40372f" stroke-width="3"/>
+    <path d="M1040 482 L1045 478" stroke="#40372f" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <!-- 电波 -->
+  <g fill="none" stroke="#40372f" stroke-width="3" stroke-linecap="round" opacity=".85">
+    <path d="M894.1 287.4 A30 30 0 0 1 921.4 260.1"/>
+    <path d="M872.2 285.5 A52 52 0 0 1 919.5 238.2"/>
+    <path d="M850.3 283.5 A74 74 0 0 1 917.5 216.3"/>
+  </g>
+  <!-- 音符 -->
+  <g>
+    <ellipse cx="1096" cy="302" rx="7.5" ry="5.5" transform="rotate(-20 1096 302)" fill="#cf4f2e"/>
+    <path d="M1103 298 L1103 270 C1109 272 1113 277 1110 284" fill="none" stroke="#cf4f2e" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="864" cy="262" rx="5.5" ry="4.5" fill="#40372f"/>
+    <ellipse cx="886" cy="256" rx="5.5" ry="4.5" fill="#40372f"/>
+    <path d="M869 260 L869 236 M891 254 L891 230 M869 236 L891 230" fill="none" stroke="#40372f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 咖啡杯 -->
+  <g>
+    <path d="M1098 470 C1093 461 1100 456 1096 446" fill="none" stroke="#40372f" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    <path d="M1114 468 C1111 460 1116 455 1113 448" fill="none" stroke="#40372f" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <path d="M1086 482 C1094 478 1114 478 1122 482 L1119 514 C1106 517 1096 517 1089 514 Z" fill="#cf4f2e" stroke="#40372f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M1122 490 C1133 487 1137 503 1124 509" fill="none" stroke="#40372f" stroke-width="3.2"/>
+    <path d="M1092 496 C1098 494 1108 494 1114 496" fill="none" stroke="#f4ecd8" stroke-width="2" opacity=".6"/>
+  </g>
+
+  <!-- 唱机 -->
+  <g>
+    <path d="M1132 434 C1180 429 1262 429 1308 434 C1316 436 1320 442 1320 452 L1320 502 C1320 512 1314 516 1304 516 L1140 516 C1128 516 1122 510 1122 502 L1122 452 C1122 442 1124 436 1132 434 Z"
+          fill="#31465f" stroke="#40372f" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="1198" cy="466" r="52" fill="#2b2b30" stroke="#40372f" stroke-width="3.5"/>
+    <circle cx="1198" cy="466" r="41" fill="none" stroke="#f4ecd8" stroke-width="1.6" opacity=".28"/>
+    <circle cx="1198" cy="466" r="31" fill="none" stroke="#f4ecd8" stroke-width="1.4" opacity=".22"/>
+    <circle cx="1198" cy="466" r="17" fill="#cf4f2e" stroke="#40372f" stroke-width="2.5"/>
+    <circle cx="1198" cy="466" r="2.8" fill="#fbf7ea"/>
+    <circle cx="1292" cy="446" r="11" fill="#fbf7ea" stroke="#40372f" stroke-width="3.2"/>
+    <circle cx="1306" cy="440" r="6.5" fill="#fbf7ea" stroke="#40372f" stroke-width="2.8"/>
+    <path d="M1290 448 C1278 456 1262 466 1250 476" fill="none" stroke="#40372f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1252 470 L1262 482 L1252 490 L1242 478 Z" fill="#fbf7ea" stroke="#40372f" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="1140" cy="496" r="7" fill="#fbf7ea" stroke="#40372f" stroke-width="2.6"/>
+    <path d="M1296 486 h14 M1296 499 h9" stroke="#f4ecd8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- 唱片摞 + 睡猫 -->
+  <g stroke="#40372f" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="1344" y="496" width="176" height="20" rx="3" fill="#31465f"/>
+    <rect x="1344" y="476" width="176" height="20" rx="3" fill="#ddab63"/>
+    <rect x="1344" y="456" width="176" height="20" rx="3" fill="#cf4f2e"/>
+    <g transform="rotate(-1.2 1432 446)">
+      <rect x="1344" y="436" width="176" height="20" rx="3" fill="#5e7a52"/>
+    </g>
+    <g fill="none" stroke-width="2.6" opacity=".85">
+      <path d="M1486 506 h22" stroke="#f4ecd8"/>
+      <path d="M1486 486 h22" stroke="#fbf7ea"/>
+      <path d="M1486 466 h22" stroke="#f6e3b0"/>
+      <path d="M1488 446 h20" stroke="#f4ecd8"/>
+    </g>
+  </g>
+  <!-- 猫(蜷睡在唱片上) -->
+  <g>
+    <path d="M1364 438 C1354 412 1364 390 1392 381 C1412 374 1440 373 1462 379 C1470 381 1477 385 1481 389 L1481 428 C1470 436 1452 440 1432 440 L1400 440 C1384 440 1370 440 1364 438 Z"
+          fill="#fbf7ea" stroke="#40372f" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="1490" cy="404" r="33" fill="#fbf7ea" stroke="#40372f" stroke-width="4"/>
+    <path d="M1464 374 L1455 352 L1478 366 Z" fill="#fbf7ea" stroke="#40372f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M1502 369 L1513 350 L1523 372 Z" fill="#fbf7ea" stroke="#40372f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M1396 388 C1408 380 1424 380 1434 388 C1428 398 1410 402 1396 394 Z" fill="#ddab63" opacity=".9"/>
+    <ellipse cx="1454" cy="430" rx="17" ry="10" fill="#fbf7ea" stroke="#40372f" stroke-width="3.5"/>
+    <path d="M1448 423 v9 M1456 422 v10" stroke="#40372f" stroke-width="2" stroke-linecap="round"/>
+    <g fill="none" stroke="#40372f" stroke-width="2.6" stroke-linecap="round">
+      <path d="M1472 402 Q1478 407 1484 402"/>
+      <path d="M1496 402 Q1502 407 1508 402"/>
+      <path d="M1520 398 h13"/>
+      <path d="M1521 408 h11"/>
+    </g>
+    <path d="M1485 412 L1494 412 L1489.5 418 Z" fill="#cf4f2e"/>
+    <path d="M1372 440 C1354 438 1346 424 1354 414 C1360 406 1372 408 1377 417 C1382 426 1379 436 1372 442 Z"
+          fill="#fbf7ea" stroke="#40372f" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <!-- 猫的 zZ -->
+  <g fill="none" stroke="#40372f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <path d="M1541 348 h11 l-11 11 h11"/>
+    <path d="M1560 334 h8 l-8 8 h8"/>
+  </g>
+  <path d="M1544 366 C1546 372 1548 374 1554 376 C1548 378 1546 380 1544 386 C1542 380 1540 378 1534 376 C1540 374 1542 372 1544 366 Z" fill="#cf4f2e"/>
+  <path d="M1330 346 C1331 350 1333 352 1337 353 C1333 354 1331 356 1330 360 C1329 356 1327 354 1323 353 C1327 352 1329 350 1330 346 Z" fill="#40372f" opacity=".8"/>
+
+  <!-- ON AIR 牌 -->
+  <g>
+    <path d="M1398 128 L1390 98 M1494 128 L1502 98" stroke="#40372f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M1384 132 C1424 128 1478 128 1510 132 C1516 134 1518 140 1518 148 L1518 172 C1518 180 1514 184 1506 186 C1470 190 1420 190 1386 186 C1378 184 1374 180 1374 172 L1374 148 C1374 140 1378 134 1384 132 Z"
+          fill="#fbf7ea" stroke="#40372f" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#cf4f2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="1397" cy="158" r="12"/>
+      <path d="M1418 171 L1418 145 L1436 171 L1436 145"/>
+      <path d="M1448 171 L1458 145 L1468 171 M1452 163 L1464 163"/>
+      <path d="M1480 145 L1480 171"/>
+      <path d="M1492 171 L1492 145 L1504 147 C1510 149 1510 158 1504 160 L1492 160 M1498 160 L1506 171"/>
+    </g>
+    <circle cx="1388" cy="176" r="4.5" fill="#cf4f2e"/>
+  </g>
+</svg>
