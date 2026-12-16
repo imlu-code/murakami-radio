@@ -9,10 +9,13 @@
 const BASE = 'https://www.tfm.co.jp/murakamiradio/';
 const BILI_COLLECTION = 'https://space.bilibili.com/13290233/lists/50871?type=season';
 
-/* 优先收录免费整期。旧合集 radiNekooo 的免费整期作为部分回目的替代源。 */
+/* 优先收录 B 站免费整期：404Music 合集 + radiNekooo / TickTackMeow / 玛吉阿米等旧投稿。 */
 const BILI_EPISODES = {
+  1: 'BV1sU4y1h71m',
+  2: 'BV1tq4y1L7Rw',
   3: 'BV1rb4y1i7xy',
   4: 'BV1J341187f7',
+  5: 'BV1sb411379d',
   6: 'BV1fu411o7t2',
   7: 'BV1HG4y1A74M',
   8: 'BV1nDY66TECs',
@@ -22,13 +25,20 @@ const BILI_EPISODES = {
   12: 'BV1R44y1j7Fs',
   13: 'BV1wS4y1k7St',
   14: 'BV1yT4y1U7hh',
+  15: 'BV1Z54y1B7Ww',
   16: 'BV1sa411J7WB',
   17: 'BV1ju41167YU',
+  18: 'BV1bV411y7Br',
   19: 'BV1iY411V7ec',
-  20: 'BV1Xr4y1V7Jw',
+  20: 'BV1By4y1e7UA',
   21: 'BV1Ra411C775',
+  22: ['BV1Bi4y1P7gA', 'BV1DZ4y1w7jG'],
   23: 'BV1n94y1Z7yy',
+  24: 'BV1Ro4y117UA',
+  25: 'BV1if4y1t7cd',
+  26: 'BV15q4y1p75T',
   27: 'BV1Bv411P7Mg',
+  28: 'BV19h411p75z',
   29: 'BV1gg411K7G8',
   30: 'BV1R34y1971Y',
   31: 'BV1n3411v7VV',
@@ -58,17 +68,31 @@ const BILI_EPISODES = {
   55: 'BV1Du4y1E7YB',
   56: 'BV1qc411z7dF',
   57: 'BV1A64y1n7jV',
+  58: 'BV1q44y1F7sP',
   59: 'BV18r421s7Tj',
+  60: 'BV1zx4y1v7Pq',
+  61: 'BV1Qs421N7ra',
   63: 'BV1pT421q7uu',
   64: 'BV1DE421N7Xr',
   65: 'BV1q2421Z75w',
   66: 'BV1NjspeZEJi',
+  67: 'BV1L3xxeQEks',
+  68: 'BV1YU1VY2Evt',
   69: 'BV1AWzbYtEA7',
   70: 'BV1DE68YCEVL',
+  71: 'BV1CPFWetEAh',
+  72: 'BV15JRwYgEYo',
   73: ['BV1db5QzsEMe', 'BV1SjL3zNEE7'],
+  74: 'BV1kBVAzcEhz',
   75: ['BV1M6JqzJEKm', 'BV1ytJBzjE6G'],
+  76: 'BV1TTjezeEf4',
+  77: 'BV1Eugrz9EN7',
   78: 'BV1DktBzLEjm',
+  79: 'BV1p7aJzsEt8',
   80: 'BV1L9xfzrES2',
+  81: 'BV1wxsyzrE7f',
+  82: 'BV1b3SvBiEaM',
+  83: 'BV12WiFBYECF',
   84: 'BV14CFLzuEyi',
   85: 'BV1jbf1BTEip',
   86: 'BV1XwDEBhEMF',
@@ -82,42 +106,10 @@ const BILI_EPISODES = {
   94: 'BV1aJ4J6LEUt',
 };
 
-/* 新合集里标为“充电专属”的回目。没有免费替代源时，只提供 B 站试看入口。 */
+/* 仅第 62 回（小澤征爾特别篇）暂未找到免费完整版，保留 B 站充电试看入口。 */
 const BILI_PAID_EPISODES = {
-  1: 'BV12q4y1d7Q4',
-  2: 'BV13q4y1N7mK',
-  5: 'BV1Vf4y137KW',
-  15: 'BV1xL4y1B7Kf',
-  18: 'BV1QL4y1B7uh',
-  24: 'BV1N64y187Vh',
-  25: 'BV1Kq4y1o7x6',
-  26: 'BV1kQ4y1r7mA',
-  28: 'BV1364y187PK',
-  58: 'BV1pK411h7Yj',
-  60: 'BV1cD42157nm',
-  61: 'BV1JT421Q7nj',
   62: 'BV1Jt421F7eo',
-  67: 'BV11cxCepEhU',
-  68: 'BV1Bp1TYgEmA',
-  71: 'BV1PFf6YGEg3',
-  72: 'BV1znADeGEUN',
-  73: 'BV1SBZBYCEjv',
-  74: 'BV1EALBzfE5P',
-  76: 'BV1jDjGzREnj',
-  77: 'BV1bw3czcEe8',
-  78: 'BV1oR8gznEtS',
-  79: 'BV1GsaVzxEPy',
-  80: 'BV1QBnBzYEzN',
-  81: 'BV1qkszzWE1c',
-  82: 'BV1JcSCBLE6Z',
-  83: 'BV1PVvkB7Eqj',
-  84: 'BV1sN6xBjEp9',
-  85: 'BV1GAf4BGE3R',
-  86: 'BV11FXoBPEW3',
-  87: 'BV1ctZFB7ERQ',
-  88: 'BV1yHVS6EEsC',
 };
-const BILI_PARTIAL_EPISODES = new Set([20]);
 const biliVideo = bvid => `https://www.bilibili.com/video/${bvid}/`;
 const asVideos = item => !item ? [] : (Array.isArray(item) ? item : [item]);
 const episodeVideos = e => asVideos(BILI_EPISODES[e.no]);
@@ -288,13 +280,12 @@ function playEpisode(e, index = 0, paid = false) {
   activeBvid = bvid;
   activeIndex = index;
   activePaid = paid;
-  const partial = BILI_PARTIAL_EPISODES.has(e.no);
   player.src = biliEmbed(activeBvid, ++reloadKey, 1);
-  player.title = paid ? `第${e.no}回 ${e.title} 试看` : `第${e.no}回 ${e.title} ${partial ? '前篇' : '整期'}`;
-  nowTitle.textContent = `第 ${e.no} 回 · ${e.title}${paid ? '（试看）' : partial ? '（前篇）' : ''}${videos.length > 1 ? `（第 ${index + 1} / ${videos.length} 段）` : ''}`;
+  player.title = paid ? `第${e.no}回 ${e.title} 试看` : `第${e.no}回 ${e.title} 整期`;
+  nowTitle.textContent = `第 ${e.no} 回 · ${e.title}${paid ? '（试看）' : ''}${videos.length > 1 ? `（第 ${index + 1} / ${videos.length} 段）` : ''}`;
   nowMeta.textContent = paid
     ? `${e.date} · B 站充电专属，未充电只能试看`
-    : `${e.date} · B 站免费${partial ? '视频（仅前篇）' : '整期'}`;
+    : `${e.date} · B 站免费整期`;
   nowMeta.classList.toggle('paid-meta', paid);
   nowBili.href = biliVideo(bvid);
   nowBili.hidden = false;
@@ -368,11 +359,6 @@ function render() {
       p.className = 'tag c-gold';
       p.textContent = '充电专属';
       meta.append(p);
-    } else if (videos.length && BILI_PARTIAL_EPISODES.has(e.no)) {
-      const p = document.createElement('span');
-      p.className = 'tag c-gold';
-      p.textContent = '仅前篇';
-      meta.append(p);
     }
     main.append(t, meta);
 
@@ -395,10 +381,10 @@ function render() {
     if (videos.length) {
       videos.forEach((bvid, index) => {
         const isCurrent = e.no === activeNo && index === activeIndex && !activePaid;
-        const label = videos.length > 1 ? `播放 ${index + 1}` : (BILI_PARTIAL_EPISODES.has(e.no) ? '播放前篇' : '播放整期');
+        const label = videos.length > 1 ? `播放 ${index + 1}` : '播放整期';
         const titleText = videos.length > 1
           ? `在本页播放第${e.no}回第${index + 1}段整期`
-          : `在本页播放第${e.no}回${BILI_PARTIAL_EPISODES.has(e.no) ? '前篇' : '整期'}`;
+          : `在本页播放第${e.no}回整期`;
         actions.append(makePlay(label, isCurrent, titleText, () => playEpisode(e, index)));
       });
     } else if (paidVideos.length) {
