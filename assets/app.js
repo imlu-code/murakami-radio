@@ -262,7 +262,6 @@ const player = $('#episodeFrame');
 const nowTitle = $('#nowTitle');
 const nowMeta = $('#nowMeta');
 const nowBili = $('#nowBili');
-const soundFix = $('#soundFix');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let state = { q: '', year: 'all', desc: true };
@@ -294,11 +293,6 @@ function playEpisode(e, index = 0, paid = false) {
   if (listen) listen.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   return true;
 }
-
-soundFix.addEventListener('click', () => {
-  player.src = biliEmbed(activeBvid, ++reloadKey, 1);
-  nowBili.hidden = false;
-});
 
 function visible() {
   const qn = state.q.trim().toLowerCase();

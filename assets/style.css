@@ -306,19 +306,19 @@ body::after {
 }
 #nowMeta.paid-meta { color: var(--mustard); }
 
-.now-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.now-sound, .now-bili {
+.now-actions { display: flex; align-items: center; flex: 0 0 auto; }
+.now-bili {
   font: 600 11.5px/1 var(--sans);
   letter-spacing: .03em;
   padding: 9px 13px;
   border-radius: 2px;
-  cursor: pointer;
+  display: inline-block;
+  color: var(--paper-2);
+  background: transparent;
+  border: 1.5px solid rgba(251,247,234,.38);
   text-decoration: none;
-  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  transition: color .18s ease, border-color .18s ease;
 }
-.now-sound { color: var(--paper-2); background: var(--red-ink); border: 1.5px solid var(--red-ink); }
-.now-sound:hover { background: #9c3319; border-color: #9c3319; }
-.now-bili { color: var(--paper-2); background: transparent; border: 1.5px solid rgba(251,247,234,.38); }
 .now-bili:hover { border-color: var(--mustard); color: var(--mustard); }
 
 .player-shell {
