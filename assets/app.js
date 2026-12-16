@@ -253,13 +253,6 @@ EPS.forEach(e => {
   e.tags = e.tags.slice(0, 3);
 });
 
-/* 里程碑回的小插画(与 index.html 里 symbol 图库对应) */
-const GLYPHS = {
-  1: 'shoe', 3: 'sock', 6: 'vinyl', 7: 'trumpet', 8: 'trumpet',
-  20: 'bowl', 22: 'guitar', 27: 'book', 29: 'book', 35: 'dove',
-  37: 'vinyl', 40: 'cat', 42: 'piano', 49: 'book', 75: 'trumpet', 94: 'pen',
-};
-
 /* 标签着色(手记用色) */
 const TAG_CLASS = {
   '爵士': 'c-blue', '古典': 'c-blue', '披头士': 'c-blue',
@@ -274,17 +267,16 @@ const $ = s => document.querySelector(s);
 const list = $('#list'), empty = $('#empty'), q = $('#q'),
       countEl = $('#count'), yearsEl = $('#years'), sortBtn = $('#sort');
 const player = $('#episodeFrame');
-const playerEmpty = $('#playerEmpty');
 const nowTitle = $('#nowTitle');
 const nowMeta = $('#nowMeta');
 const nowBili = $('#nowBili');
 const soundFix = $('#soundFix');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let state = { q: '', year: 'all', desc: true };
 let activeNo = 86;
 let activeBvid = 'BV1XwDEBhEMF';
 let activeIndex = 0;
-let activeEpisode = null;
 let activePaid = false;
 let reloadKey = 0;
 
@@ -295,12 +287,10 @@ function playEpisode(e, index = 0, paid = false) {
   activeNo = e.no;
   activeBvid = bvid;
   activeIndex = index;
-  activeEpisode = e;
   activePaid = paid;
   const partial = BILI_PARTIAL_EPISODES.has(e.no);
   player.src = biliEmbed(activeBvid, ++reloadKey, 1);
   player.title = paid ? `第${e.no}回 ${e.title} 试看` : `第${e.no}回 ${e.title} ${partial ? '前篇' : '整期'}`;
-  playerEmpty.hidden = true;
   nowTitle.textContent = `第 ${e.no} 回 · ${e.title}${paid ? '（试看）' : partial ? '（前篇）' : ''}${videos.length > 1 ? `（第 ${index + 1} / ${videos.length} 段）` : ''}`;
   nowMeta.textContent = paid
     ? `${e.date} · B 站充电专属，未充电只能试看`
@@ -309,12 +299,13 @@ function playEpisode(e, index = 0, paid = false) {
   nowBili.href = biliVideo(bvid);
   nowBili.hidden = false;
   render();
+  const listen = document.getElementById('listen');
+  if (listen) listen.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   return true;
 }
 
 soundFix.addEventListener('click', () => {
   player.src = biliEmbed(activeBvid, ++reloadKey, 1);
-  playerEmpty.hidden = true;
   nowBili.hidden = false;
 });
 
@@ -331,53 +322,35 @@ function visible() {
 }
 
 /* ---------------- 目次渲染 ---------------- */
-const NS = 'http://www.w3.org/2000/svg';
-function useIcon(id, cls) {
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', cls);
-  svg.setAttribute('viewBox', '0 0 48 48');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2.2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(NS, 'use');
-  use.setAttribute('href', '#' + id);
-  svg.append(use);
-  return svg;
-}
-
 function render() {
   const arr = visible();
   list.textContent = '';
   for (const e of arr) {
     const li = document.createElement('li');
     const row = document.createElement('div');
-    row.className = 'row' + (GLYPHS[e.no] ? ' hot' : '');
+    row.className = 'row' + (e.no === activeNo ? ' is-active' : '');
     row.id = 'ep-' + e.no;
 
+    const num = document.createElement('div');
+    num.className = 'ep-num';
     const no = document.createElement('span');
     no.className = 'no';
     no.textContent = String(e.no).padStart(2, '0');
+    const date = document.createElement('span');
+    date.className = 'ep-date';
+    date.textContent = e.date;
+    num.append(no, date);
 
-    const gcell = document.createElement('span');
-    gcell.className = 'gcell';
-    if (GLYPHS[e.no]) gcell.append(useIcon('g-' + GLYPHS[e.no], 'glyph'));
-
-    const main = document.createElement('span');
+    const main = document.createElement('div');
     main.className = 'main';
-    const t = document.createElement('span');
+    const t = document.createElement('div');
     t.className = 'etitle';
     t.textContent = e.title;
+
     const videos = episodeVideos(e);
     const paidVideos = paidEpisodeVideos(e);
-    const meta = document.createElement('span');
+    const meta = document.createElement('div');
     meta.className = 'emeta';
-    const d = document.createElement('span');
-    d.className = 'date';
-    d.textContent = e.date;
-    meta.append(d);
     e.tags.forEach(tag => {
       const s = document.createElement('span');
       s.className = 'tag ' + (TAG_CLASS[tag] || '');
@@ -403,40 +376,48 @@ function render() {
     }
     main.append(t, meta);
 
-    const actions = document.createElement('span');
+    const actions = document.createElement('div');
     actions.className = 'actions';
+    const makePlay = (label, active, titleText, onClick) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'play' + (active ? ' active' : '');
+      if (active) btn.setAttribute('aria-current', 'true');
+      const mark = document.createElement('span');
+      mark.className = 'play-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      btn.append(mark, document.createTextNode(label));
+      btn.title = titleText;
+      btn.setAttribute('aria-label', titleText);
+      btn.addEventListener('click', onClick);
+      return btn;
+    };
     if (videos.length) {
       videos.forEach((bvid, index) => {
-        const listen = document.createElement('button');
-        listen.type = 'button';
-        listen.className = 'listen-link' + (e.no === activeNo && index === activeIndex && !activePaid ? ' active' : '');
-        listen.textContent = videos.length > 1 ? `本页看 ${index + 1}` : '在本页看';
-        listen.title = videos.length > 1
+        const isCurrent = e.no === activeNo && index === activeIndex && !activePaid;
+        const label = videos.length > 1 ? `播放 ${index + 1}` : (BILI_PARTIAL_EPISODES.has(e.no) ? '播放前篇' : '播放整期');
+        const titleText = videos.length > 1
           ? `在本页播放第${e.no}回第${index + 1}段整期`
           : `在本页播放第${e.no}回${BILI_PARTIAL_EPISODES.has(e.no) ? '前篇' : '整期'}`;
-        listen.setAttribute('aria-label', listen.title);
-        listen.addEventListener('click', () => playEpisode(e, index));
-        actions.append(listen);
+        actions.append(makePlay(label, isCurrent, titleText, () => playEpisode(e, index)));
       });
     } else if (paidVideos.length) {
       paidVideos.forEach((bvid, index) => {
-        const listen = document.createElement('button');
-        listen.type = 'button';
-        listen.className = 'listen-link paid' + (e.no === activeNo && index === activeIndex && activePaid ? ' active' : '');
-        listen.textContent = paidVideos.length > 1 ? `试看 ${index + 1}` : '本页试看';
-        listen.title = `第${e.no}回是 B 站充电专属；未充电时只能试看，完整播放需在 B 站充电`;
-        listen.setAttribute('aria-label', listen.title);
-        listen.addEventListener('click', () => playEpisode(e, index, true));
-        actions.append(listen);
+        const isCurrent = e.no === activeNo && index === activeIndex && activePaid;
+        const label = paidVideos.length > 1 ? `试看 ${index + 1}` : '试看';
+        const titleText = `第${e.no}回是 B 站充电专属；未充电时只能试看，完整播放需在 B 站充电`;
+        const btn = makePlay(label, isCurrent, titleText, () => playEpisode(e, index, true));
+        btn.classList.add('paid');
+        actions.append(btn);
       });
     } else {
       const listen = document.createElement('a');
-      listen.className = 'listen-link missing';
+      listen.className = 'play missing';
       listen.href = BILI_COLLECTION;
       listen.target = '_blank';
       listen.rel = 'noopener';
-      listen.textContent = '暂无整期';
-      listen.title = '这一回暂未收录免费整期,去 B 站合集或搜索整期资源';
+      listen.textContent = '暂无整期 ↗';
+      listen.title = '这一回暂未收录免费整期，去 B 站合集或搜索整期资源';
       listen.setAttribute('aria-label', `第${e.no}回 暂无整期视频`);
       actions.append(listen);
     }
@@ -445,12 +426,12 @@ function render() {
     detail.href = BASE + e.path;
     detail.target = '_blank';
     detail.rel = 'noopener';
-    detail.textContent = '曲目 / 报道';
-    detail.title = 'TOKYO FM 官方详情页:文字报道与唱片信息,不含音频';
+    detail.textContent = '曲目报道 ↗';
+    detail.title = 'TOKYO FM 官方详情页：文字报道与唱片信息，不含音频';
     detail.setAttribute('aria-label', `第${e.no}回 ${e.date} ${e.title} · 打开官方曲目报道`);
     actions.append(detail);
 
-    row.append(no, gcell, main, actions);
+    row.append(num, main, actions);
     li.append(row);
     list.append(li);
   }
@@ -466,6 +447,7 @@ const mkChip = (label, val, on) => {
   b.textContent = label;
   b.dataset.y = val;
   if (on) b.classList.add('on');
+  b.setAttribute('aria-pressed', String(!!on));
   return b;
 };
 yearsEl.append(mkChip('全部', 'all', true));
@@ -475,15 +457,24 @@ yearsEl.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   state.year = b.dataset.y;
-  yearsEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  yearsEl.querySelectorAll('button').forEach(x => {
+    const on = x === b;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-pressed', String(on));
+  });
   render();
 });
 
 q.addEventListener('input', () => { state.q = q.value; render(); });
 
+function updateSortLabel() {
+  sortBtn.textContent = state.desc ? '新 → 旧' : '旧 → 新';
+  sortBtn.setAttribute('aria-label', state.desc ? '当前新的在前，点击改为旧的在前' : '当前旧的在前，点击改为新的在前');
+}
+updateSortLabel();
 sortBtn.addEventListener('click', () => {
   state.desc = !state.desc;
-  sortBtn.textContent = state.desc ? '新 → 旧' : '旧 → 新';
+  updateSortLabel();
   render();
 });
 
@@ -491,16 +482,6 @@ sortBtn.addEventListener('click', () => {
 (function buildDial() {
   const host = $('#dialHost');
   if (!host) return;
-  const top = document.createElement('div');
-  top.className = 'dial-top';
-  const l = document.createElement('span');
-  l.className = 'dl';
-  l.textContent = 'murakami radio · 2018 → 2026';
-  const r = document.createElement('span');
-  r.className = 'dr';
-  r.textContent = '点刻度,跳到那一回';
-  top.append(l, r);
-
   const dial = document.createElement('div');
   dial.className = 'dial';
   const seen = new Set();
@@ -515,24 +496,52 @@ sortBtn.addEventListener('click', () => {
     const t = document.createElement('a');
     t.className = 'tick';
     t.href = '#ep-' + e.no;
+    t.dataset.no = String(e.no);
     t.title = `第${e.no}回 · ${e.date} · ${e.title}`;
+    t.setAttribute('aria-label', `跳到第${e.no}回 ${e.date}`);
     dial.append(t);
   }
   const n = document.createElement('span');
   n.className = 'needle';
   dial.append(n);
-  host.append(top, dial);
+  host.append(dial);
 })();
 
-/* ---------------- 深链:#ep-60 等 ---------------- */
-function scrollToHash() {
+/* ---------------- 深链：#ep-60 等 ---------------- */
+function showEpisodeAnchor(no, behavior = 'auto') {
+  let el = document.getElementById('ep-' + no);
+  if (!el) {
+    state.q = '';
+    state.year = 'all';
+    q.value = '';
+    yearsEl.querySelectorAll('button').forEach(x => {
+      const on = x.dataset.y === 'all';
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    render();
+    el = document.getElementById('ep-' + no);
+  }
+  if (el) el.scrollIntoView({ behavior, block: 'start' });
+}
+function scrollToHash(behavior = 'auto') {
   const h = location.hash || '';
   if (!h.startsWith('#ep-')) return;
-  const el = document.getElementById(h.slice(1));
-  if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const no = h.slice(4);
+  if (!/^\d+$/.test(no)) return;
+  showEpisodeAnchor(no, behavior);
 }
-window.addEventListener('hashchange', scrollToHash);
-if (location.hash) setTimeout(scrollToHash, 60);
+window.addEventListener('hashchange', () => scrollToHash(reduceMotion.matches ? 'auto' : 'smooth'));
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[href^="#ep-"]');
+  if (!a) return;
+  const no = a.getAttribute('href').slice(4);
+  if (!/^\d+$/.test(no)) return;
+  ev.preventDefault();
+  history.replaceState(null, '', '#ep-' + no);
+  showEpisodeAnchor(no, reduceMotion.matches ? 'auto' : 'smooth');
+});
+if (location.hash) setTimeout(() => scrollToHash('auto'), 60);
 
 const archiveCount = $('#archiveCount');
 if (archiveCount) archiveCount.textContent = String(Object.keys(BILI_EPISODES).length);
