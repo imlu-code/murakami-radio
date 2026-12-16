@@ -7,37 +7,41 @@
 <meta name="description" content="村上春樹主持的 TOKYO FM 节目「村上RADIO」全部 95 回索引，附官方详情页跳转与 B 站整期播放器。原创节目封面与插画。">
 <meta name="theme-color" content="#f4ecd8">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=95">
+<link rel="stylesheet" href="assets/style.css?v=96">
 </head>
 <body>
 
 <!-- 扉页 -->
-<header class="hero wrap">
-  <div class="masthead">
-    <span>TOKYO FM 80.0 MHz</span>
-    <span class="masthead-mid">MURAKAMI RADIO · 全九十五回</span>
-    <span>2018 — 2026</span>
-  </div>
-
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-jp">村上春樹のラジオ番組</span> · 毎月最終日曜 19:00</p>
-      <h1 class="logo">
-        <span class="logo-ruby">MURAKAMI HARUKI</span>
-        <span class="logo-line"><span class="logo-jp">村上</span><span class="logo-en">RADIO</span></span>
-      </h1>
-      <p class="hero-tagline">いまも どこかで、ON AIR。</p>
-      <p class="intro">村上春樹首次亲自担任导演、按主题选曲并慢慢漫谈的广播。2018年8月5日以单发特番开播，2021年4月起固定为每月最后一个周日 19:00–19:55 直播——至今仍在放送中。这里把每一回都记在册子上。</p>
-      <div class="hero-cta">
-        <a class="hero-listen" href="#listen"><span aria-hidden="true">♪</span> 在本页直接看整期</a>
-        <span class="hero-dates">2018.8.5 — 2026.11.29 · 全 95 回</span>
+<header class="hero" id="hero">
+  <canvas id="heroScene" class="hero-canvas" aria-hidden="true"></canvas>
+  <img class="hero-fallback" src="assets/hero-illustration.png" alt="村上RADIO 原创插画：一只猫趴在黄色老收音机上打盹，旁边摞着唱片，放着一杯咖啡，音符飘起" width="758" height="475" decoding="async" fetchpriority="high">
+  <div class="hero-inner wrap">
+    <div class="masthead">
+      <span>TOKYO FM 80.0 MHz</span>
+      <span class="masthead-mid">MURAKAMI RADIO · 全九十五回</span>
+      <span>2018 — 2026</span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-jp">村上春樹のラジオ番組</span> · 毎月最終日曜 19:00</p>
+        <h1 class="logo">
+          <span class="logo-ruby">MURAKAMI HARUKI</span>
+          <span class="logo-line"><span class="logo-jp">村上</span><span class="logo-en">RADIO</span></span>
+        </h1>
+        <p class="hero-tagline">いまも どこかで、ON AIR。</p>
+        <p class="intro">村上春樹首次亲自担任导演、按主题选曲并慢慢漫谈的广播。2018年8月5日以单发特番开播，2021年4月起固定为每月最后一个周日 19:00–19:55 直播——至今仍在放送中。这里把每一回都记在册子上。</p>
+        <div class="hero-cta">
+          <a class="hero-listen" href="#listen"><span aria-hidden="true">♪</span> 在本页直接看整期</a>
+          <a class="hero-scroll" href="#listen">滚动调频 <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
-    <figure class="hero-art">
-      <img src="assets/hero-illustration.png" alt="村上RADIO 原创插画：一只猫趴在黄色老收音机上打盹，旁边摞着唱片，放着一杯咖啡，音符飘起" width="758" height="475" decoding="async" fetchpriority="high">
-      <figcaption>深夜の周波数 — 猫と、古いラジオ。</figcaption>
-    </figure>
+    <div class="hero-foot">
+      <div class="hero-stats"><span><b>95</b> 回节目</span><span><b>94</b> 回免费整期</span><span>2018 — 2026</span></div>
+      <span class="hero-foot-note">深夜の周波数 — 猫と、古いラジオ。</span>
+    </div>
   </div>
+  <div class="hero-vertical" aria-hidden="true">MURAKAMI RADIO · TOKYO FM 80.0 MHz · SINCE 2018</div>
 </header>
 
 <!-- 收听台：B 站整期节目 -->
@@ -132,6 +136,7 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=95"></script>
+<script type="module" src="assets/hero-scene.js?v=96"></script>
+<script src="assets/app.js?v=96"></script>
 </body>
 </html>

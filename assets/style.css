@@ -64,8 +64,42 @@ body::after {
 
 /* ---------------- 扉页 ---------------- */
 .hero {
-  padding-top: clamp(22px, 3.5vw, 40px);
-  padding-bottom: clamp(34px, 5vw, 58px);
+  position: relative;
+  height: clamp(700px, 94svh, 920px);
+  min-height: 700px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-fallback {
+  position: absolute;
+  right: 4%;
+  bottom: 11%;
+  width: min(46vw, 560px);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero.webgl-ready .hero-fallback { display: none; }
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(18px, 2.8vw, 30px);
+  padding-bottom: 24px;
 }
 
 .masthead {
@@ -83,15 +117,18 @@ body::after {
 }
 .masthead-mid { letter-spacing: .22em; color: var(--ink); }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
-  gap: clamp(20px, 4vw, 48px);
+.hero-main {
+  flex: 1;
+  display: flex;
   align-items: center;
-  padding-top: clamp(28px, 5vw, 54px);
+  padding-top: 14px;
 }
 
-.hero-copy { min-width: 0; }
+.hero-copy {
+  min-width: 0;
+  max-width: 610px;
+  will-change: transform, opacity;
+}
 
 .eyebrow {
   display: flex;
@@ -117,7 +154,7 @@ body::after {
 }
 .logo-ruby {
   font: 600 10.5px/1 var(--mono);
-  letter-spacing: .3em;
+  letter-spacing: .32em;
   color: var(--red-ink);
 }
 .logo-line {
@@ -129,7 +166,7 @@ body::after {
 .logo-jp {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(76px, 11vw, 132px);
+  font-size: clamp(76px, 10.5vw, 132px);
   line-height: .95;
   letter-spacing: -.02em;
   color: var(--ink);
@@ -137,7 +174,7 @@ body::after {
 .logo-en {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(48px, 7vw, 82px);
+  font-size: clamp(48px, 6.4vw, 80px);
   line-height: .95;
   letter-spacing: .05em;
   color: var(--red);
@@ -162,7 +199,7 @@ body::after {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: 14px 22px;
   margin-top: 26px;
 }
 .hero-listen {
@@ -188,25 +225,52 @@ body::after {
   box-shadow: 5px 5px 0 var(--mustard);
 }
 .hero-listen:hover span { color: var(--mustard); }
-.hero-dates {
+.hero-scroll {
   font: 500 10.5px/1.5 var(--mono);
-  letter-spacing: .08em;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-faint);
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 3px;
+  transition: color .18s ease, border-color .18s ease;
+}
+.hero-scroll span { color: var(--red); margin-left: 6px; }
+.hero-scroll:hover { color: var(--red-ink); border-color: var(--red-ink); }
+
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: .12em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.hero-stats { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; }
+.hero-stats b { font-weight: 600; font-size: 12px; color: var(--ink); }
+.hero-foot-note {
+  font: italic 11px/1.5 Georgia, "Songti SC", var(--serif);
+  letter-spacing: .04em;
+  text-transform: none;
   color: var(--ink-faint);
 }
 
-.hero-art {
-  margin: 0;
-  width: 100%;
-  max-width: 460px;
-  justify-self: end;
-}
-.hero-art img { display: block; width: 100%; height: auto; }
-.hero-art figcaption {
-  margin-top: 10px;
-  text-align: right;
-  font: italic 11.5px/1.6 Georgia, "Songti SC", var(--serif);
-  letter-spacing: .04em;
+.hero-vertical {
+  position: absolute;
+  right: clamp(8px, 1.6vw, 20px);
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .22em;
   color: var(--ink-faint);
+  z-index: 2;
+  pointer-events: none;
 }
 
 @keyframes fade-up {
@@ -704,15 +768,16 @@ main { padding-bottom: 8px; }
   .listen { scroll-margin-top: 68px; }
 }
 
+@media (max-width: 1100px) and (min-width: 861px) {
+  .hero-copy { max-width: 480px; }
+  .logo-jp { font-size: clamp(66px, 9vw, 100px); }
+  .logo-en { font-size: clamp(42px, 5.6vw, 62px); }
+  .intro { font-size: 14px; }
+}
+
 @media (max-width: 860px) {
   .masthead-mid { display: none; }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding-top: clamp(24px, 6vw, 40px);
-  }
-  .hero-art { max-width: 460px; justify-self: center; margin-top: 6px; }
-  .hero-art figcaption { text-align: center; }
+  .hero-vertical { display: none; }
 }
 
 @media (max-width: 720px) {
@@ -729,10 +794,27 @@ main { padding-bottom: 8px; }
   .memo-items { gap: 8px 18px; }
 }
 
+@media (max-width: 720px) {
+  .hero { height: clamp(780px, 100svh, 900px); min-height: 780px; }
+  .hero-main { align-items: flex-start; padding-top: 22px; }
+  .hero-copy { max-width: 100%; }
+  .hero-foot-note { display: none; }
+  .hero-fallback {
+    right: auto; left: 50%; bottom: 13%;
+    transform: translateX(-50%);
+    width: min(84vw, 380px);
+  }
+}
+
 @media (max-width: 640px) {
-  .hero { padding-top: 18px; padding-bottom: 28px; }
-  .hero-art { max-width: 380px; }
-  .hero-cta { margin-top: 22px; }
+  .hero { height: clamp(780px, 100svh, 900px); min-height: 780px; }
+  .hero-inner { padding-bottom: 16px; }
+  .logo-jp { font-size: clamp(66px, 19vw, 86px); }
+  .logo-en { font-size: clamp(40px, 11vw, 54px); }
+  .intro { font-size: 13.5px; line-height: 1.85; }
+  .hero-cta { margin-top: 20px; }
+  .hero-foot { font-size: 9px; letter-spacing: .08em; }
+  .hero-stats { gap: 6px 14px; }
   .listen-panel { padding: 20px 16px; box-shadow: 5px 5px 0 rgba(64,55,47,.15); }
   .now-playing { padding: 13px 14px; }
   .dial-top .dr { font-size: 11.5px; }
@@ -765,9 +847,8 @@ main { padding-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: fade-up .7s cubic-bezier(.22, 1, .36, 1) both; }
-  .hero-art  { animation: fade-up .9s .08s cubic-bezier(.22, 1, .36, 1) both; }
-  .lamp      { animation: pulse 2.4s ease-in-out infinite; }
+  .hero-inner { animation: fade-up .8s cubic-bezier(.22, 1, .36, 1) both; }
+  .lamp { animation: pulse 2.4s ease-in-out infinite; }
   .ticker-track { animation: ticker 42s linear infinite; }
 }
 
