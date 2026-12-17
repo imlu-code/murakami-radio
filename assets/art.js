@@ -267,3 +267,22 @@ addEventListener('resize', () => {
   });
   state.textContent = '放下唱针开始收听';
 })();
+
+/* ===== 关灯模式 ===== */
+(() => {
+  const btn = document.getElementById('lights');
+  if (!btn) return;
+  const set = (dark, save) => {
+    document.body.classList.toggle('dark', dark);
+    btn.textContent = dark ? '☀ 开灯' : '☾ 关灯';
+    btn.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d0e10' : '#e4e8e6');
+    window.MR_DARK = dark;
+    dispatchEvent(new CustomEvent('mr:lights', { detail: dark }));
+    if (save) try { localStorage.setItem('mr-dark', dark ? '1' : '0'); } catch {}
+  };
+  let saved = false;
+  try { saved = localStorage.getItem('mr-dark') === '1'; } catch {}
+  set(saved, false);
+  btn.addEventListener('click', () => set(!document.body.classList.contains('dark'), true));
+})();
