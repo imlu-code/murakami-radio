@@ -267,8 +267,8 @@ const nowBili = $('#nowBili');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let state = { q: '', year: 'all', desc: true };
-let activeNo = 86;
-let activeBvid = 'BV1XwDEBhEMF';
+let activeNo = 95;
+let activeBvid = BILI_EPISODES[95];
 let activeIndex = 0;
 let activePaid = false;
 let reloadKey = 0;
