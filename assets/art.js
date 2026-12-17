@@ -87,12 +87,12 @@ kinds.grand=function(g,w,h,L){
   g.lineTo(kx+kw-w*.03,ky-h*.04);g.closePath();g.fill();
   // 键盘：白键浅、黑键深
   g.fillStyle=K(.18);g.fillRect(kx,ky,kw,h*.06);
-  const n=22,kk=kw/n;g.fillStyle=K(.95);
-  for(let i=0;i<n-1;i++){const m=i%7;if(m===2||m===6)continue;g.fillRect(kx+(i+1)*kk-kk*.3,ky,kk*.6,h*.035);}
+  const n=22,kk=kw/n;
   // 琴凳
   g.fillStyle=K(.5);g.fillRect(kx+w*.15,h*.86,w*.3,h*.035);
   L.push(g=>{
-    g.beginPath();g.moveTo(kx+w*.3,ky-h*.04);g.lineTo(kx+w*.42,h*.3);g.stroke();   // 琴盖支杆
+    g.save();g.lineWidth*=.6;g.beginPath();g.moveTo(kx+w*.03,h*.15);g.bezierCurveTo(kx+w*.2,h*.12,kx+w*.3,h*.38,kx+w*.5,h*.47);g.lineTo(kx+kw-w*.03,ky-h*.04);g.stroke();g.restore();   // 琴盖边线
+    g.save();g.lineWidth*=1.8;for(let i=0;i<n-1;i++){const m=i%7;if(m===2||m===6)continue;const x=kx+(i+1)*kk;g.beginPath();g.moveTo(x,ky);g.lineTo(x,ky+h*.035);g.stroke();}g.restore();   // 黑键
     g.save();g.lineWidth*=.5;for(let i=0;i<=n;i++){g.beginPath();g.moveTo(kx+i*kk,ky);g.lineTo(kx+i*kk,ky+h*.06);g.stroke();}g.restore();
     [[.04,.81],[.56,.81]].forEach(q=>{g.beginPath();g.moveTo(kx+w*q[0],ky+h*.06);g.lineTo(kx+w*q[0],h*q[1]+h*.05);g.stroke();});  // 琴腿
     [[.18,.895],[.42,.895]].forEach(q=>{g.beginPath();g.moveTo(kx+w*q[0],h*q[1]);g.lineTo(kx+w*q[0],h*.95);g.stroke();});      // 凳腿
@@ -112,6 +112,30 @@ kinds.clarinet=function(g,w,h,L){g.save();g.translate(w*.5,h*.5);g.rotate(.5);g.
 
 kinds.mic=function(g,w,h,L){g.fillStyle=K(.7);g.beginPath();g.ellipse(w*.5,h*.3,w*.13,h*.15,0,0,7);g.fill();g.fillStyle=K(.3);g.fillRect(w*.47,h*.45,w*.06,h*.08);L.push(g=>{g.beginPath();g.moveTo(w*.5,h*.53);g.lineTo(w*.5,h*.9);g.stroke();g.beginPath();g.moveTo(w*.34,h*.92);g.lineTo(w*.66,h*.92);g.stroke();g.beginPath();g.arc(w*.5,h*.32,w*.2,.25,Math.PI-.25);g.stroke();});};
 kinds.record=function(g,w,h,L){const cx=w*.5,cy=h*.5,R=w*.36;g.fillStyle=K(.85);g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.fillStyle=K(.3);g.beginPath();g.arc(cx,cy,R*.33,0,7);g.fill();L.push(g=>{g.save();g.lineWidth*=.4;for(let r=R*.45;r<R*.95;r+=R*.12){g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();}g.restore();});};
+
+// ===== 第二批乐器 / 物件 =====
+kinds.ukulele=function(g,w,h,L){g.save();g.translate(w*.5,h*.56);g.rotate(-.4);g.fillStyle=K(.5);g.beginPath();g.ellipse(0,h*.12,w*.15,h*.11,0,0,7);g.fill();g.beginPath();g.ellipse(0,-h*.02,w*.11,h*.08,0,0,7);g.fill();g.fillStyle=K(.98);g.beginPath();g.arc(0,h*.04,w*.045,0,7);g.fill();g.fillStyle=K(.85);g.fillRect(-w*.02,-h*.32,w*.04,h*.26);g.fillRect(-w*.035,-h*.38,w*.07,h*.07);g.restore();};
+kinds.cello=function(g,w,h,L){const cx=w*.5;g.fillStyle=K(.55);g.beginPath();g.ellipse(cx,h*.42,w*.14,h*.11,0,0,7);g.fill();g.beginPath();g.ellipse(cx,h*.66,w*.18,h*.14,0,0,7);g.fill();g.fillStyle=K(.9);g.fillRect(cx-w*.02,h*.08,w*.04,h*.34);g.beginPath();g.arc(cx,h*.07,w*.035,0,7);g.fill();L.push(g=>{g.beginPath();g.moveTo(cx,h*.8);g.lineTo(cx,h*.95);g.stroke();g.beginPath();g.moveTo(w*.14,h*.48);g.lineTo(w*.88,h*.6);g.stroke();});};
+kinds.baton=function(g,w,h,L){g.fillStyle=K(.8);g.beginPath();g.ellipse(w*.3,h*.72,w*.05,w*.035,-.7,0,7);g.fill();L.push(g=>{g.beginPath();g.moveTo(w*.3,h*.72);g.lineTo(w*.78,h*.22);g.stroke();g.save();g.lineWidth*=.5;g.setLineDash([2,5]);g.beginPath();g.arc(w*.55,h*.4,w*.3,-2.6,-.4);g.stroke();g.beginPath();g.arc(w*.55,h*.45,w*.38,-2.4,-.6);g.stroke();g.restore();});};
+kinds.whistle=function(g,w,h,L){g.fillStyle=K(.7);g.beginPath();g.ellipse(w*.32,h*.55,w*.11,w*.07,0,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(w*.4,h*.55,w*.025,0,7);g.fill();g.globalCompositeOperation='source-over';g.fillStyle=K(.85);[[.6,.42,1],[.74,.3,.8],[.7,.56,.7]].forEach(q=>{g.beginPath();g.ellipse(w*q[0],h*q[1],w*.04*q[2],w*.03*q[2],-.4,0,7);g.fill();});L.push(g=>{[[.6,.42,1],[.74,.3,.8],[.7,.56,.7]].forEach(q=>{g.beginPath();g.moveTo(w*(q[0]+.035*q[2]),h*q[1]);g.lineTo(w*(q[0]+.035*q[2]),h*(q[1]-.14*q[2]));g.stroke();});});};
+kinds.bells=function(g,w,h,L){const b=(x,y,s,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle=K(.6);g.beginPath();g.moveTo(-w*.1*s,h*.12*s);g.quadraticCurveTo(-w*.09*s,-h*.1*s,0,-h*.11*s);g.quadraticCurveTo(w*.09*s,-h*.1*s,w*.1*s,h*.12*s);g.closePath();g.fill();g.fillStyle=K(.9);g.beginPath();g.arc(0,h*.14*s,w*.025*s,0,7);g.fill();g.restore();};b(w*.4,h*.55,1,-.25);b(w*.62,h*.58,.9,.25);g.fillStyle=K(.4);leaf(g,w*.5,h*.38,w*.18,w*.05,-1);g.fill();leaf(g,w*.5,h*.38,w*.18,w*.05,1);g.fill();};
+kinds.radio=function(g,w,h,L){g.fillStyle=K(.45);g.beginPath();g.roundRect(w*.16,h*.36,w*.68,h*.38,w*.05);g.fill();g.fillStyle=K(.85);g.beginPath();g.arc(w*.36,h*.56,w*.11,0,7);g.fill();g.fillStyle=K(.15);g.fillRect(w*.54,h*.44,w*.22,h*.07);g.fillStyle=K(.8);[.6,.7].forEach(x=>{g.beginPath();g.arc(w*x,h*.64,w*.03,0,7);g.fill();});L.push(g=>{g.beginPath();g.moveTo(w*.7,h*.36);g.lineTo(w*.82,h*.12);g.stroke();g.beginPath();g.moveTo(w*.3,h*.74);g.lineTo(w*.28,h*.8);g.moveTo(w*.7,h*.74);g.lineTo(w*.72,h*.8);g.stroke();});};
+kinds.headphones=function(g,w,h,L){g.fillStyle=K(.8);[.26,.74].forEach(x=>{g.beginPath();g.roundRect(w*x-w*.08,h*.5,w*.16,h*.22,w*.05);g.fill();});L.push(g=>{g.save();g.lineWidth*=3.2;g.beginPath();g.arc(w*.5,h*.52,w*.25,Math.PI,0);g.stroke();g.restore();});};
+kinds.metronome=function(g,w,h,L){g.fillStyle=K(.55);g.beginPath();g.moveTo(w*.38,h*.18);g.lineTo(w*.62,h*.18);g.lineTo(w*.74,h*.84);g.lineTo(w*.26,h*.84);g.closePath();g.fill();g.fillStyle=K(.15);g.beginPath();g.moveTo(w*.42,h*.3);g.lineTo(w*.58,h*.3);g.lineTo(w*.64,h*.66);g.lineTo(w*.36,h*.66);g.closePath();g.fill();g.fillStyle=K(.95);g.fillRect(w*.53,h*.36,w*.06,h*.04);L.push(g=>{g.save();g.lineWidth*=1.6;g.beginPath();g.moveTo(w*.5,h*.66);g.lineTo(w*.6,h*.24);g.stroke();g.restore();});};
+kinds.harmonica=function(g,w,h,L){g.save();g.translate(w*.5,h*.5);g.rotate(-.2);g.fillStyle=K(.4);g.fillRect(-w*.34,-h*.07,w*.68,h*.14);g.fillStyle=K(.85);g.fillRect(-w*.34,-h*.07,w*.68,h*.035);g.fillRect(-w*.34,h*.035,w*.68,h*.035);g.fillStyle=K(.95);for(let i=0;i<10;i++)g.fillRect(-w*.31+i*w*.064,-h*.02,w*.03,h*.04);g.restore();};
+kinds.accordion=function(g,w,h,L){g.fillStyle=K(.75);g.fillRect(w*.14,h*.3,w*.16,h*.42);g.fillRect(w*.7,h*.3,w*.16,h*.42);for(let i=0;i<7;i++){g.fillStyle=K(i%2?.25:.5);g.beginPath();const x=w*(.3+i*.057);g.moveTo(x,h*.3);g.lineTo(x+w*.057,h*.33);g.lineTo(x+w*.057,h*.69);g.lineTo(x,h*.72);g.closePath();g.fill();}g.fillStyle=K(.98);for(let i=0;i<5;i++){g.beginPath();g.arc(w*.78,h*(.36+i*.07),w*.018,0,7);g.fill();}};
+kinds.flute=function(g,w,h,L){g.save();g.translate(w*.5,h*.5);g.rotate(-.55);g.fillStyle=K(.7);g.fillRect(-w*.42,-w*.022,w*.84,w*.044);g.fillStyle=K(.98);for(let i=0;i<7;i++){g.beginPath();g.arc(-w*.1+i*w*.065,0,w*.014,0,7);g.fill();}g.fillStyle=K(.95);g.beginPath();g.ellipse(-w*.33,0,w*.02,w*.012,0,0,7);g.fill();g.restore();};
+kinds.trombone=function(g,w,h,L){g.save();g.translate(w*.5,h*.5);g.rotate(-.3);g.fillStyle=K(.55);g.fillRect(-w*.4,-h*.1,w*.62,w*.035);g.fillRect(-w*.4,h*.04,w*.62,w*.035);g.fillRect(-w*.42,-h*.1,w*.035,h*.18);g.beginPath();g.moveTo(w*.2,-h*.1);g.lineTo(w*.4,-h*.2);g.lineTo(w*.4,h*.02);g.lineTo(w*.2,-h*.06);g.fill();g.restore();};
+kinds.vibes=function(g,w,h,L){for(let i=0;i<9;i++){const bh=h*(.32-i*.022);g.fillStyle=K(i%2?.55:.75);g.fillRect(w*(.14+i*.08),h*.42-bh/2,w*.06,bh);}L.push(g=>{g.beginPath();g.moveTo(w*.12,h*.66);g.lineTo(w*.88,h*.6);g.stroke();[[.3,.15,.4,.32],[.62,.12,.55,.3]].forEach(q=>{g.beginPath();g.moveTo(w*q[0],h*q[1]);g.lineTo(w*q[2],h*q[3]);g.stroke();g.beginPath();g.arc(w*q[2],h*q[3],w*.025,0,7);g.stroke();});});};
+
+// ===== 主题物件 =====
+kinds.letter=function(g,w,h,L){g.save();g.translate(w*.5,h*.52);g.rotate(-.12);g.fillStyle=K(.35);g.fillRect(-w*.34,-h*.2,w*.68,h*.4);g.fillStyle=K(.6);g.beginPath();g.moveTo(-w*.34,-h*.2);g.lineTo(0,h*.04);g.lineTo(w*.34,-h*.2);g.closePath();g.fill();g.fillStyle=K(.85);g.fillRect(w*.16,-h*.17,w*.12,h*.1);g.restore();L.push(g=>{g.save();g.translate(w*.5,h*.52);g.rotate(-.12);g.strokeRect(-w*.34,-h*.2,w*.68,h*.4);g.restore();});};
+kinds.book=function(g,w,h,L){g.fillStyle=K(.45);g.beginPath();g.moveTo(w*.5,h*.36);g.quadraticCurveTo(w*.32,h*.28,w*.12,h*.32);g.lineTo(w*.12,h*.72);g.quadraticCurveTo(w*.32,h*.68,w*.5,h*.76);g.fill();g.fillStyle=K(.3);g.beginPath();g.moveTo(w*.5,h*.36);g.quadraticCurveTo(w*.68,h*.28,w*.88,h*.32);g.lineTo(w*.88,h*.72);g.quadraticCurveTo(w*.68,h*.68,w*.5,h*.76);g.fill();L.push(g=>{g.beginPath();g.moveTo(w*.5,h*.36);g.lineTo(w*.5,h*.76);g.stroke();g.save();g.lineWidth*=.5;for(let i=0;i<5;i++){const y=h*(.42+i*.06);g.beginPath();g.moveTo(w*.18,y);g.lineTo(w*.44,y+h*.01);g.moveTo(w*.56,y+h*.01);g.lineTo(w*.82,y);g.stroke();}g.restore();});};
+kinds.film=function(g,w,h,L){g.fillStyle=K(.8);g.beginPath();g.arc(w*.36,h*.3,w*.12,0,7);g.fill();g.beginPath();g.arc(w*.62,h*.3,w*.12,0,7);g.fill();g.fillStyle=K(.6);g.fillRect(w*.22,h*.44,w*.46,h*.24);g.beginPath();g.moveTo(w*.68,h*.52);g.lineTo(w*.84,h*.44);g.lineTo(w*.84,h*.68);g.lineTo(w*.68,h*.6);g.fill();g.globalCompositeOperation='destination-out';[.36,.62].forEach(x=>{g.beginPath();g.arc(w*x,h*.3,w*.03,0,7);g.fill();});g.globalCompositeOperation='source-over';};
+kinds.globe=function(g,w,h,L){g.fillStyle=K(.4);g.beginPath();g.arc(w*.5,h*.42,w*.26,0,7);g.fill();g.fillStyle=K(.75);g.beginPath();g.ellipse(w*.42,h*.36,w*.09,h*.07,.5,0,7);g.fill();g.beginPath();g.ellipse(w*.6,h*.5,w*.07,h*.09,-.3,0,7);g.fill();L.push(g=>{g.beginPath();g.arc(w*.5,h*.42,w*.32,.6,Math.PI-.6);g.stroke();g.beginPath();g.moveTo(w*.5,h*.72);g.lineTo(w*.5,h*.86);g.moveTo(w*.38,h*.88);g.lineTo(w*.62,h*.88);g.stroke();});};
+kinds.shoe=function(g,w,h,L){g.fillStyle=K(.35);g.beginPath();g.moveTo(w*.15,h*.62);g.quadraticCurveTo(w*.2,h*.42,w*.4,h*.44);g.lineTo(w*.5,h*.38);g.quadraticCurveTo(w*.6,h*.42,w*.66,h*.5);g.quadraticCurveTo(w*.85,h*.55,w*.88,h*.64);g.lineTo(w*.15,h*.66);g.fill();g.fillStyle=K(.85);g.fillRect(w*.13,h*.64,w*.77,h*.04);g.fillStyle=K(.7);g.beginPath();g.moveTo(w*.3,h*.6);g.lineTo(w*.55,h*.46);g.lineTo(w*.6,h*.5);g.lineTo(w*.38,h*.62);g.fill();L.push(g=>{for(let i=0;i<4;i++){g.beginPath();g.moveTo(w*(.44+i*.035),h*(.44+i*.012));g.lineTo(w*(.47+i*.035),h*(.47+i*.012));g.stroke();}});};
+kinds.cat=function(g,w,h,L){g.fillStyle=K(.6);g.beginPath();g.ellipse(w*.5,h*.7,w*.2,h*.2,0,0,7);g.fill();g.beginPath();g.arc(w*.5,h*.38,w*.13,0,7);g.fill();g.beginPath();g.moveTo(w*.39,h*.33);g.lineTo(w*.4,h*.2);g.lineTo(w*.47,h*.28);g.fill();g.beginPath();g.moveTo(w*.61,h*.33);g.lineTo(w*.6,h*.2);g.lineTo(w*.53,h*.28);g.fill();g.globalCompositeOperation='destination-out';[.45,.55].forEach(x=>{g.beginPath();g.ellipse(w*x,h*.38,w*.014,w*.028,0,0,7);g.fill();});g.globalCompositeOperation='source-over';L.push(g=>{g.save();g.lineWidth*=3;g.beginPath();g.moveTo(w*.68,h*.82);g.bezierCurveTo(w*.85,h*.85,w*.86,h*.65,w*.78,h*.55);g.stroke();g.restore();});};
+kinds.coffee=function(g,w,h,L){g.fillStyle=K(.5);g.beginPath();g.moveTo(w*.32,h*.45);g.lineTo(w*.64,h*.45);g.lineTo(w*.6,h*.68);g.quadraticCurveTo(w*.48,h*.72,w*.36,h*.68);g.fill();g.fillStyle=K(.9);g.beginPath();g.ellipse(w*.48,h*.45,w*.16,w*.035,0,0,7);g.fill();g.fillStyle=K(.3);g.beginPath();g.ellipse(w*.48,h*.72,w*.27,w*.05,0,0,7);g.fill();L.push(g=>{g.beginPath();g.ellipse(w*.66,h*.54,w*.05,h*.05,0,-1.5,1.5);g.stroke();[.42,.52].forEach(x=>{g.beginPath();g.moveTo(w*x,h*.4);g.bezierCurveTo(w*(x-.04),h*.33,w*(x+.04),h*.28,w*x,h*.2);g.stroke();});});};
 function halftone(cv){
  const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth*dpr,h=cv.clientHeight*dpr;if(!w||!h)return;
  cv.width=w;cv.height=h;
@@ -136,21 +160,40 @@ return { kinds, halftone };
 
 /* ===== 主题 → 封面乐器（按官方标题关键词） ===== */
 const MOTIFS = [
+  [/RUN|走/i, 'shoe', 'Running Shoes'],
+  [/猫/, 'cat', 'The Cat'],
+  [/映画|アカデミー/, 'film', 'Cinema'],
+  [/村上作品|Music in MURAKAMI/i, 'book', 'Music in Murakami'],
+  [/フェイバリット|お便り|リスナー|ラジオネーム|聞いてみよう/, 'letter', 'Letters'],
   [/クラリネット/, 'clarinet', 'Clarinet'],
+  [/口笛/, 'whistle', 'Whistling'],
+  [/クリスマス/, 'bells', 'Sleigh Bells'],
+  [/小澤/, 'baton', "Conductor's Baton"],
+  [/ワルツ/, 'violin', 'Violin · 3/4'],
+  [/クラシック|素数/, 'cello', 'Cello'],
+  [/ボサノヴァ/, 'guitar', 'Nylon-String Guitar'],
+  [/ビーチ|サーフィン/, 'ukulele', 'Ukulele'],
   [/山下洋輔|トリオ/, 'grand', 'Grand Piano'],
   [/スタン・ゲッツ/, 'sax', 'Tenor Saxophone'],
   [/RAY CHARLES|モーズ・アリソン|カーマイケル|マット・デニス/i, 'piano', 'Piano'],
-  [/ギタリスト|ディラン|サイモン|ストーンズ|ボサノヴァ|ビーチ|サーフィン|ラバー・ソウル|ビートル|BEATLE|ペット・サウンズ|ペパーズ|ホワイト・アルバム|ブライアン|ローラ・ニーロ/i, 'guitar', 'Guitar'],
-  [/クラシック|小澤|ワルツ|素数/, 'violin', 'Violin'],
+  [/ディラン/, 'harmonica', 'Harmonica'],
+  [/ペパーズ/, 'trombone', 'Brass Band'],
+  [/ペット・サウンズ|ブライアン/, 'vibes', 'Vibraphone'],
+  [/ギタリスト|サイモン|ストーンズ|ローラ・ニーロ|ビートル|BEATLE|ラバー・ソウル|ホワイト・アルバム|カバー/i, 'guitar', 'Guitar'],
   [/アナログ|レコード|カッティング|在庫/, 'record', 'Long Playing'],
-  [/口笛/, 'clarinet', 'Woodwind'],
-  [/ヴォーカル|歌う|アカペラ|歌詞|日本語|英語|お色気|安井|映画スター|ソングズ|SONGS/i, 'mic', 'Microphone'],
-  [/JAM|ライブ|フュージョン|ソウル|バブルガム|ヒットソング/i, 'drums', 'Drum Kit'],
-  [/楽器/, 'bass', 'Contrabass'],
-  [/ジャズ|エレベーター/, 'sax', 'Saxophone'],
-  [/猫/, 'trumpet', 'Trumpet'],
+  [/世間話/, 'radio', 'Wireless'],
+  [/翻訳|訳して|仮定法/, 'book', 'Translation'],
+  [/英語|言語/, 'globe', 'Language'],
+  [/ソウル/, 'trombone', 'Trombone'],
+  [/楽器|メドレー|花|春/, 'accordion', 'Accordion'],
+  [/エレベーター/, 'vibes', 'Vibraphone'],
+  [/戦争/, 'flute', 'Peace Flute'],
+  [/ステイホーム|あした/, 'coffee', 'Stay Home'],
+  [/ヴォーカル|歌う|アカペラ|歌詞|日本語|お色気|安井|映画スター|ソングズ|SONGS/i, 'mic', 'Microphone'],
+  [/JAM|ライブ|フュージョン|バブルガム|ヒットソング|オールディーズ/i, 'drums', 'Drum Kit'],
+  [/ジャズ/, 'sax', 'Saxophone'],
 ];
-const FALLBACK = [['trumpet', 'Trumpet'], ['bass', 'Contrabass'], ['piano', 'Piano'], ['sax', 'Saxophone']];
+const FALLBACK = [['trumpet', 'Trumpet'], ['bass', 'Contrabass'], ['piano', 'Piano'], ['sax', 'Saxophone'], ['flute', 'Flute'], ['vibes', 'Vibraphone']];
 const PLANTS = ['lily', 'bloom', 'rose', 'tulip', 'fern', 'dandelion', 'wheat', 'ginkgo', 'daisy', 'poppy', 'olive'];
 const LABEL_COLORS = ['#d6a75a', '#a83a24', '#5f8f8a', '#3c4a6b', '#e0d6c2', '#7a5a8c'];
 function motifFor(e) {
