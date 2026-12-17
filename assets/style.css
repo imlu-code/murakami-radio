@@ -90,6 +90,9 @@ body::after {
   pointer-events: none;
 }
 .hero.webgl-ready .hero-fallback { display: none; }
+.hero-canvas { opacity: 0; transition: opacity .6s ease; }
+.hero.webgl-ready .hero-canvas { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-canvas { transition: none; } }
 
 .hero-inner {
   position: relative;

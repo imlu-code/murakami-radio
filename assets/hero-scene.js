@@ -1,26 +1,51 @@
-import * as THREE from './vendor/three.module.min.js';
+let THREE;
 
 const hero = document.getElementById('hero');
 const canvas = document.getElementById('heroScene');
 const heroCopy = hero?.querySelector('.hero-copy');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (hero && canvas) {
+// 省流量 / 低端设备 / 无 WebGL：直接保留插画，连 670KB 的 three.js 都不下载
+const conn = navigator.connection;
+const saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+const lowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) < 2;
+const supportsWebGL = (() => {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
+  catch { return false; }
+})();
+
+if (hero && canvas && supportsWebGL && !saveData && !lowEnd) boot();
+
+async function boot() {
+  try {
+    THREE = await import('./vendor/three.module.min.js');
+  } catch (err) {
+    console.warn('three.js failed to load, keeping fallback illustration.', err);
+    return;
+  }
+  const small = window.innerWidth < 760;
+  const dpr = window.devicePixelRatio || 1;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({
+      canvas, alpha: true,
+      antialias: !small || dpr < 2,           // 高 DPR 手机上 MSAA 收益很小、代价很大
+      powerPreference: small ? 'default' : 'high-performance'
+    });
   } catch (err) {
     console.warn('WebGL unavailable, keeping fallback illustration.', err);
+    return;
   }
-  if (renderer) init(renderer);
+  init(renderer, small);
 }
 
-function init(renderer) {
+function init(renderer, small) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = small ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // 物体只有极小的浮动，阴影按需刷新即可
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
@@ -32,7 +57,7 @@ function init(renderer) {
   const keyLight = new THREE.DirectionalLight(0xffefd0, 2.1);
   keyLight.position.set(-3.5, 5, 7.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.mapSize.setScalar(small ? 512 : 1024);
   keyLight.shadow.camera.left = -6;
   keyLight.shadow.camera.right = 6;
   keyLight.shadow.camera.top = 6;
@@ -85,6 +110,11 @@ function init(renderer) {
     tex.anisotropy = Math.min(maxAniso, 8);
     artMat.map = tex;
     artMat.needsUpdate = true;
+    applyFrame(0, true);
+    // 纹理就绪再切换，避免先露出一张空白卡片
+    requestAnimationFrame(() => hero.classList.add('webgl-ready'));
+  }, undefined, () => {
+    canvas.style.display = 'none';
   });
   const artMat = new THREE.MeshBasicMaterial({
     color: 0xffffff, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, toneMapped: false
@@ -98,7 +128,7 @@ function init(renderer) {
   const vinyl = new THREE.Group();
   const R = 1.5;
 
-  const grooveTex = makeCanvasTex(1024, 1024, (ctx, w) => {
+  const grooveTex = makeCanvasTex(small ? 512 : 1024, small ? 512 : 1024, (ctx, w) => {
     const g = ctx.createRadialGradient(w / 2, w / 2, w * 0.16, w / 2, w / 2, w / 2);
     g.addColorStop(0, '#2b2a33');
     g.addColorStop(0.55, '#22212a');
@@ -303,11 +333,17 @@ function init(renderer) {
   let scrollProgress = 0;
   let spinZ = 0;
 
+  let lastW = 0, lastH = 0, lastDpr = 0;
   function resize() {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 760 ? 1.5 : 2);
+    // 手机地址栏伸缩会频繁触发 resize，尺寸没变就不重建缓冲区
+    if (w === lastW && h === lastH && dpr === lastDpr) return;
+    lastW = w; lastH = h; lastDpr = dpr;
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
+    renderer.shadowMap.needsUpdate = true;
     const aspect = w / h;
     mobile = w < 760;
 
@@ -366,13 +402,21 @@ function init(renderer) {
 
   function updateScroll() {
     const rect = hero.getBoundingClientRect();
-    scrollProgress = Math.min(1, Math.max(0, -rect.top / rect.height));
+    const p = Math.min(1, Math.max(0, -rect.top / rect.height));
+    if (p === scrollProgress) return;
+    scrollProgress = p;
+    if (reduceMotion.matches && visible) applyFrame(0, true);
     if (heroCopy && !reduceMotion.matches) {
       heroCopy.style.transform = `translate3d(0, ${(scrollProgress * 42).toFixed(1)}px, 0)`;
       heroCopy.style.opacity = `${(1 - scrollProgress * 0.6).toFixed(3)}`;
     }
   }
-  window.addEventListener('scroll', updateScroll, { passive: true });
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => { scrollQueued = false; updateScroll(); });
+  }, { passive: true });
 
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
@@ -421,6 +465,8 @@ function init(renderer) {
   function loop(now) {
     raf = null;
     if (!visible) return;
+    // 移动端限 30fps：动画都很慢，肉眼无差，省一半 GPU/电量
+    if (mobile && lastTime && now - lastTime < 1000 / 30 - 2) { raf = requestAnimationFrame(loop); return; }
     const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
     applyFrame(dt);
@@ -448,10 +494,25 @@ function init(renderer) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop(); else if (visible) start();
   });
-  reduceMotion.addEventListener?.('change', () => { updateScroll(); if (reduceMotion.matches) start(); else start(); });
-  window.addEventListener('resize', resize);
+  reduceMotion.addEventListener?.('change', () => { stop(); updateScroll(); start(); });
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(resize);
+  });
 
-  hero.classList.add('webgl-ready');
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    stop();
+    hero.classList.remove('webgl-ready');
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    lastW = 0;
+    resize();
+    hero.classList.add('webgl-ready');
+    start();
+  });
+
   resize();
   updateScroll();
   start();
