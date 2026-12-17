@@ -117,7 +117,7 @@ main .sec{margin-top:50px}
 .colophon-sign{font-size:10px;letter-spacing:.35em;color:var(--dim);margin-top:30px}
 @media (max-width:760px){
   .wrap{padding:0 20px}
-  .top span:last-child{display:none}
+  .top-freq{display:none}
   .hero{grid-template-columns:1fr;min-height:0}
   .deck3d{order:-1;width:100%}
   .hero .flower{width:190px;height:270px;left:-20px;bottom:0;opacity:.6}
@@ -149,3 +149,32 @@ main .sec{margin-top:50px}
 .player-shell.mini-hidden{width:1px;height:1px;opacity:0;pointer-events:none;box-shadow:none}
 @media (max-width:760px){.mini{max-width:none}}
 .knob,.cap{z-index:2}
+
+/* ===== 关灯模式：只剩唱机被一盏灯照着 ===== */
+.top-r{display:flex;align-items:center;gap:18px}
+.lights{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.25em;color:var(--dim);cursor:pointer;transition:color .3s,border-color .3s}
+.lights:hover{color:var(--ink);border-color:var(--ink)}
+body,.bar,.jk .sl,.card,.row,.copy,.cap,.knob,.mini,.sec,.colophon{transition:background-color 1.2s ease,color 1.2s ease,border-color 1.2s ease,opacity 1.2s ease}
+canvas[data-kind]{transition:opacity 1.2s ease}
+.deck3d::before{content:"";position:absolute;inset:-25% -15%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(ellipse 46% 42% at 52% 50%,rgba(255,214,160,.16),rgba(255,214,160,.05) 45%,transparent 72%)}
+body.dark{--paper:#0d0e10;--ink:#cfc7b6;--dim:#5d5a53;--line:rgba(207,199,182,.09)}
+body.dark::before{opacity:.12;mix-blend-mode:screen}
+body.dark .deck3d::before{opacity:1}
+body.dark .deck3d canvas{filter:none}
+body.dark canvas[data-kind]{opacity:.1}
+body.dark .copy,body.dark .picks,body.dark .dialzone,body.dark main,body.dark .colophon,body.dark .bar{opacity:.28}
+body.dark .copy:hover,body.dark .picks:hover,body.dark main:hover,body.dark .bar:hover,body.dark .dialzone:hover{opacity:.85}
+body.dark .bar{background:rgba(13,14,16,.86)}
+body.dark .jk .sl{background:#16171a;border-color:rgba(207,199,182,.08);box-shadow:none}
+body.dark .mini{border-color:transparent}
+body.dark .mini-title{color:#e3b56e}
+body.dark .eq i{background:#e3b56e}
+body.dark .lights{color:#e3b56e;border-color:rgba(227,181,110,.35)}
+body.dark .row:hover,body.dark .row.is-active{background:rgba(255,255,255,.03)}
+body.dark .play.active{background:var(--ink);color:#0d0e10}
+@media (prefers-reduced-motion:reduce){body,.bar,.jk .sl,.card,.row,.copy,.mini,canvas[data-kind],.deck3d::before{transition:none!important}}
+
+.shuf{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:16px;letter-spacing:0;line-height:1}
+.shuf:hover{transform:rotate(-90deg)}
+.shuf{transition:border-color .3s,transform .5s ease}
+@media (prefers-reduced-motion:reduce){.shuf:hover{transform:none}}

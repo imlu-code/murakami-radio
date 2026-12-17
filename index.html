@@ -7,11 +7,11 @@
 <meta name="description" content="村上春樹主持的 TOKYO FM 节目「村上RADIO」全部 95 回索引，附官方详情页跳转与 B 站整期播放器。每一回配一张代码绘制的网点封面。">
 <meta name="theme-color" content="#e4e8e6">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=102">
+<link rel="stylesheet" href="assets/style.css?v=107">
 </head>
 <body>
 
-<nav class="top wrap mono"><span>MURAKAMI RADIO</span><span>TOKYO FM 80.0 MHz · 全九十五回</span></nav>
+<nav class="top wrap mono"><span>MURAKAMI RADIO</span><span class="top-r"><span class="top-freq">TOKYO FM 80.0 MHz · 全九十五回</span><button id="lights" class="lights" type="button" aria-pressed="false" title="关灯模式">☾ 关灯</button></span></nav>
 
 <!-- 扉页：网点钢琴（虚）+ 写实唱机（实） -->
 <header class="hero wrap" id="hero">
@@ -49,13 +49,12 @@
 
 <!-- 随机六张 -->
 <section class="picks wrap" aria-labelledby="picks-h">
-  <div class="sec mono"><b id="picks-h">随机六张</b><button id="shuffle" class="shuf mono" type="button">↻ 换一批</button></div>
+  <div class="sec mono"><b id="picks-h">随机六张</b><button id="shuffle" class="shuf" type="button" aria-label="换一批" title="换一批">↻</button></div>
   <div class="cards" id="cards"></div>
 </section>
 
 <!-- 刻度盘 -->
 <div class="dialzone wrap">
-  <div class="dial-top mono"><span>2018 → 2026</span><span>点刻度，跳到那一回</span></div>
   <div id="dialHost" aria-label="节目时间轴"></div>
 </div>
 
@@ -90,8 +89,8 @@
   <p class="colophon-sign mono">深夜の周波数で、いい歌に出会うように。</p>
 </footer>
 
-<script src="assets/app.js?v=102"></script>
-<script src="assets/art.js?v=102"></script>
-<script type="module" src="assets/hero-scene.js?v=102"></script>
+<script src="assets/app.js?v=107"></script>
+<script src="assets/art.js?v=107"></script>
+<script type="module" src="assets/hero-scene.js?v=107"></script>
 </body>
 </html>

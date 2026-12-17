@@ -57,7 +57,18 @@ function run(THREE) {
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0x9fb6d0, 0.8);
   rim.position.set(5, 3, -5);
-  scene.add(rim, new THREE.AmbientLight(0x2a2420, 0.6));
+  const amb = new THREE.AmbientLight(0x2a2420, 0.6);
+  scene.add(rim, amb);
+  // 关灯模式：环境光与轮廓光几乎熄灭，聚光灯收窄变暖，反射环境变暗
+  const LIGHT = { day: { key: 60, angle: 0.55, rim: 0.8, amb: 0.6, env: 1 }, night: { key: 85, angle: 0.36, rim: 0.12, amb: 0.04, env: 0.35 } };
+  let darkT = window.MR_DARK ? 1 : 0, darkGoal = darkT;
+  addEventListener('mr:lights', e => { darkGoal = e.detail ? 1 : 0; if (typeof frame === 'function' && reduceMotion.matches) { darkT = darkGoal; frame(performance.now()); } });
+  const applyLights = () => {
+    const L = (a, b) => a + (b - a) * darkT, d = LIGHT.day, n = LIGHT.night;
+    key.intensity = L(d.key, n.key); key.angle = L(d.angle, n.angle);
+    rim.intensity = L(d.rim, n.rim); amb.intensity = L(d.amb, n.amb);
+    scene.environmentIntensity = L(d.env, n.env);
+  };
 
   const tex = (w, h, draw) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -225,6 +236,7 @@ function run(THREE) {
   const RPM = 33.333 / 60 * Math.PI * 2;
   let last = performance.now();
   const frame = now => {
+    darkT += (darkGoal - darkT) * 0.06; if (Math.abs(darkGoal - darkT) < 0.002) darkT = darkGoal; applyLights();
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     introT = Math.min(1, introT + dt * 0.5);
     // 先放下唱臂，再起转
