@@ -6,14 +6,15 @@ const saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType
 const lowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) < 2;
 const supportsWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 
-if (wrap && supportsWebGL && !saveData && !lowEnd) boot();
+const fallback = () => { wrap?.classList.add('no-webgl'); const c = wrap?.querySelector('.hero-fallback'); if (c && window.MR_ART) MR_ART.halftone(c); };
+if (wrap && supportsWebGL && !saveData && !lowEnd) boot(); else fallback();
 
 async function boot() {
   let THREE;
   try { THREE = await import('./vendor/three.module.min.js'); }
-  catch (err) { console.warn('three.js failed to load, keeping fallback.', err); return; }
+  catch (err) { console.warn('three.js failed to load, keeping fallback.', err); fallback(); return; }
   try { run(THREE); }
-  catch (err) { console.warn('3D scene failed, keeping fallback.', err); wrap.classList.remove('ready'); }
+  catch (err) { console.warn('3D scene failed, keeping fallback.', err); wrap.classList.remove('ready'); fallback(); }
 }
 
 function run(THREE) {

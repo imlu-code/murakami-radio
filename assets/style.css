@@ -22,7 +22,8 @@ button{font:inherit;color:inherit}
 .deck3d{position:relative;aspect-ratio:1.05;width:96%;justify-self:end}
 .deck3d canvas{z-index:1;position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s;filter:saturate(.85)}
 .deck3d.ready canvas{opacity:1}
-.hero-fallback{position:absolute;left:10%;top:20%;width:80%;height:auto;opacity:.85}
+.hero-fallback{display:none;position:absolute;left:15%;top:10%;width:70%;height:80%}
+.deck3d.no-webgl .hero-fallback{display:block}
 .deck3d.ready .hero-fallback{display:none}
 .deck3d .knob{display:none}
 .deck3d.ready .knob{display:flex}
