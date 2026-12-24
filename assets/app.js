@@ -220,6 +220,7 @@ const EPS = RAW.map(([no, date, title, path, note]) => ({
   note: note || '',
   year: +date.slice(0, 4),
 }));
+const LATEST = EPS.reduce((a, b) => (b.no > a.no ? b : a));
 
 /* 按标题关键词打标签(全部来自官方标题本身) */
 const TAG_DEFS = [
@@ -267,11 +268,12 @@ const nowBili = $('#nowBili');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let state = { q: '', year: 'all', desc: true };
-let activeNo = 95;
-let activeBvid = BILI_EPISODES[95];
+let activeNo = LATEST.no;
+let activeBvid = episodeVideos(LATEST)[0] || paidEpisodeVideos(LATEST)[0] || '';
 let activeIndex = 0;
 let activePaid = false;
 let reloadKey = 0;
+let searchTimer = 0;
 
 function playEpisode(e, index = 0, paid = false) {
   const videos = paid ? paidEpisodeVideos(e) : episodeVideos(e);
@@ -290,10 +292,24 @@ function playEpisode(e, index = 0, paid = false) {
   nowMeta.classList.toggle('paid-meta', paid);
   nowBili.href = biliVideo(bvid);
   nowBili.hidden = false;
-  render();
+  markActive();
   const listen = document.getElementById('listen');
   if (listen) listen.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   return true;
+}
+
+/* 播放状态只改受影响的那一行，不重建整个目次 */
+function markActive() {
+  list.querySelectorAll('.row.is-active').forEach(r => r.classList.remove('is-active'));
+  const row = document.getElementById('ep-' + activeNo);
+  if (row && list.contains(row)) row.classList.add('is-active');
+  list.querySelectorAll('.play[data-no]').forEach(btn => {
+    const on = +btn.dataset.no === activeNo && +btn.dataset.i === activeIndex && (btn.dataset.paid === '1') === activePaid;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (on) btn.setAttribute('aria-current', 'true');
+    else btn.removeAttribute('aria-current');
+  });
 }
 
 function visible() {
@@ -332,6 +348,7 @@ function render() {
     main.className = 'main';
     const t = document.createElement('div');
     t.className = 'etitle';
+    t.lang = 'ja';
     t.textContent = e.title;
 
     const videos = episodeVideos(e);
@@ -360,10 +377,13 @@ function render() {
 
     const actions = document.createElement('div');
     actions.className = 'actions';
-    const makePlay = (label, active, titleText, onClick) => {
+    const makePlay = (label, active, titleText, onClick, no, index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'play' + (active ? ' active' : '');
+      btn.dataset.no = String(no);
+      btn.dataset.i = String(index);
+      btn.setAttribute('aria-pressed', String(active));
       if (active) btn.setAttribute('aria-current', 'true');
       const mark = document.createElement('span');
       mark.className = 'play-mark';
@@ -381,14 +401,15 @@ function render() {
         const titleText = videos.length > 1
           ? `在本页播放第${e.no}回第${index + 1}段整期`
           : `在本页播放第${e.no}回整期`;
-        actions.append(makePlay(label, isCurrent, titleText, () => playEpisode(e, index)));
+        actions.append(makePlay(label, isCurrent, titleText, () => playEpisode(e, index), e.no, index));
       });
     } else if (paidVideos.length) {
       paidVideos.forEach((bvid, index) => {
         const isCurrent = e.no === activeNo && index === activeIndex && activePaid;
         const label = paidVideos.length > 1 ? `试看 ${index + 1}` : '试看';
         const titleText = `第${e.no}回是 B 站充电专属；未充电时只能试看，完整播放需在 B 站充电`;
-        const btn = makePlay(label, isCurrent, titleText, () => playEpisode(e, index, true));
+        const btn = makePlay(label, isCurrent, titleText, () => playEpisode(e, index, true), e.no, index);
+        btn.dataset.paid = '1';
         btn.classList.add('paid');
         actions.append(btn);
       });
@@ -434,23 +455,35 @@ const mkChip = (label, val, on) => {
 };
 yearsEl.append(mkChip('全部', 'all', true));
 years.forEach(y => yearsEl.append(mkChip(String(y), String(y), false)));
+const allChip = yearsEl.querySelector('button');
+if (allChip) allChip.setAttribute('aria-current', 'true');
+
+function setYearChip(active) {
+  yearsEl.querySelectorAll('button').forEach(x => {
+    const on = x === active;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-pressed', String(on));
+    if (on) x.setAttribute('aria-current', 'true');
+    else x.removeAttribute('aria-current');
+  });
+}
 
 yearsEl.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   state.year = b.dataset.y;
-  yearsEl.querySelectorAll('button').forEach(x => {
-    const on = x === b;
-    x.classList.toggle('on', on);
-    x.setAttribute('aria-pressed', String(on));
-  });
+  setYearChip(b);
   render();
 });
 
-q.addEventListener('input', () => { state.q = q.value; render(); });
+q.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.q = q.value; render(); }, 120);
+});
 
 function updateSortLabel() {
   sortBtn.textContent = state.desc ? '新 → 旧' : '旧 → 新';
+  sortBtn.setAttribute('aria-pressed', String(state.desc));
   sortBtn.setAttribute('aria-label', state.desc ? '当前新的在前，点击改为旧的在前' : '当前旧的在前，点击改为新的在前');
 }
 updateSortLabel();
@@ -483,24 +516,38 @@ sortBtn.addEventListener('click', () => {
     t.setAttribute('aria-label', `跳到第${e.no}回 ${e.date}`);
     dial.append(t);
   }
-  const n = document.createElement('span');
-  n.className = 'needle';
-  dial.append(n);
   host.append(dial);
+})();
+
+/* ---------------- 首屏 / 统计数字：由数据生成，避免与 EPS 不同步 ---------------- */
+(function hydrate() {
+  const total = EPS.length;
+  const free = Object.keys(BILI_EPISODES).length;
+  const firstYear = Math.min(...EPS.map(e => e.year));
+  const lastYear = Math.max(...EPS.map(e => e.year));
+  const put = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  put('statTotal', String(total));
+  put('statFree', String(free));
+  put('statRange', `${firstYear} — ${lastYear}`);
+  put('archiveCount', String(free));
+  put('listStamp', `ALL ${total} PROGRAMS`);
+  nowTitle.textContent = `第 ${LATEST.no} 回 · ${LATEST.title}`;
+  const latestVideos = episodeVideos(LATEST);
+  if (latestVideos.length) {
+    nowBili.href = biliVideo(latestVideos[0]);
+    nowMeta.textContent = `${LATEST.date} · B 站免费整期`;
+  }
 })();
 
 /* ---------------- 深链：#ep-60 等 ---------------- */
 function showEpisodeAnchor(no, behavior = 'auto') {
   let el = document.getElementById('ep-' + no);
   if (!el) {
+    clearTimeout(searchTimer);
     state.q = '';
     state.year = 'all';
     q.value = '';
-    yearsEl.querySelectorAll('button').forEach(x => {
-      const on = x.dataset.y === 'all';
-      x.classList.toggle('on', on);
-      x.setAttribute('aria-pressed', String(on));
-    });
+    setYearChip(allChip);
     render();
     el = document.getElementById('ep-' + no);
   }
@@ -524,8 +571,5 @@ document.addEventListener('click', ev => {
   showEpisodeAnchor(no, reduceMotion.matches ? 'auto' : 'smooth');
 });
 if (location.hash) setTimeout(() => scrollToHash('auto'), 60);
-
-const archiveCount = $('#archiveCount');
-if (archiveCount) archiveCount.textContent = String(Object.keys(BILI_EPISODES).length);
 
 render();

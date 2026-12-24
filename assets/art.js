@@ -136,23 +136,59 @@ kinds.globe=function(g,w,h,L){g.fillStyle=K(.4);g.beginPath();g.arc(w*.5,h*.42,w
 kinds.shoe=function(g,w,h,L){g.fillStyle=K(.35);g.beginPath();g.moveTo(w*.15,h*.62);g.quadraticCurveTo(w*.2,h*.42,w*.4,h*.44);g.lineTo(w*.5,h*.38);g.quadraticCurveTo(w*.6,h*.42,w*.66,h*.5);g.quadraticCurveTo(w*.85,h*.55,w*.88,h*.64);g.lineTo(w*.15,h*.66);g.fill();g.fillStyle=K(.85);g.fillRect(w*.13,h*.64,w*.77,h*.04);g.fillStyle=K(.7);g.beginPath();g.moveTo(w*.3,h*.6);g.lineTo(w*.55,h*.46);g.lineTo(w*.6,h*.5);g.lineTo(w*.38,h*.62);g.fill();L.push(g=>{for(let i=0;i<4;i++){g.beginPath();g.moveTo(w*(.44+i*.035),h*(.44+i*.012));g.lineTo(w*(.47+i*.035),h*(.47+i*.012));g.stroke();}});};
 kinds.cat=function(g,w,h,L){g.fillStyle=K(.6);g.beginPath();g.ellipse(w*.5,h*.7,w*.2,h*.2,0,0,7);g.fill();g.beginPath();g.arc(w*.5,h*.38,w*.13,0,7);g.fill();g.beginPath();g.moveTo(w*.39,h*.33);g.lineTo(w*.4,h*.2);g.lineTo(w*.47,h*.28);g.fill();g.beginPath();g.moveTo(w*.61,h*.33);g.lineTo(w*.6,h*.2);g.lineTo(w*.53,h*.28);g.fill();g.globalCompositeOperation='destination-out';[.45,.55].forEach(x=>{g.beginPath();g.ellipse(w*x,h*.38,w*.014,w*.028,0,0,7);g.fill();});g.globalCompositeOperation='source-over';L.push(g=>{g.save();g.lineWidth*=3;g.beginPath();g.moveTo(w*.68,h*.82);g.bezierCurveTo(w*.85,h*.85,w*.86,h*.65,w*.78,h*.55);g.stroke();g.restore();});};
 kinds.coffee=function(g,w,h,L){g.fillStyle=K(.5);g.beginPath();g.moveTo(w*.32,h*.45);g.lineTo(w*.64,h*.45);g.lineTo(w*.6,h*.68);g.quadraticCurveTo(w*.48,h*.72,w*.36,h*.68);g.fill();g.fillStyle=K(.9);g.beginPath();g.ellipse(w*.48,h*.45,w*.16,w*.035,0,0,7);g.fill();g.fillStyle=K(.3);g.beginPath();g.ellipse(w*.48,h*.72,w*.27,w*.05,0,0,7);g.fill();L.push(g=>{g.beginPath();g.ellipse(w*.66,h*.54,w*.05,h*.05,0,-1.5,1.5);g.stroke();[.42,.52].forEach(x=>{g.beginPath();g.moveTo(w*x,h*.4);g.bezierCurveTo(w*(x-.04),h*.33,w*(x+.04),h*.28,w*x,h*.2);g.stroke();});});};
-function halftone(cv){
- const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth*dpr,h=cv.clientHeight*dpr;if(!w||!h)return;
- cv.width=w;cv.height=h;
- const m=document.createElement('canvas');m.width=w;m.height=h;const mg=m.getContext('2d'),lines=[];
- kinds[cv.dataset.kind](mg,w,h,lines);
- const data=mg.getImageData(0,0,w,h).data,g=cv.getContext('2d');
- const step=Math.max(1.8*dpr,w/(w<160?34:105)),ang=.35,c=Math.cos(ang),s=Math.sin(ang);
- g.fillStyle=`rgba(${INK},.88)`;
- const D=Math.hypot(w,h);
- for(let u=-D;u<D;u+=step)for(let v=-D;v<D;v+=step){
-  const x=u*c-v*s+w/2,y=u*s+v*c+h/2;if(x<0||y<0||x>=w||y>=h)continue;
-  const a=data[((y|0)*w+(x|0))*4+3]/255;if(a<.04)continue;
-  const r=step*.5*Math.sqrt(a)*(.85+Math.random()*.3);
-  g.beginPath();g.arc(x+(Math.random()-.5)*.6,y,r,0,7);g.fill();}
- // 叶片细轮廓线 + 茎
- g.strokeStyle=`rgba(${INK},.35)`;g.lineWidth=.6*dpr;
- g.lineCap='round';g.strokeStyle=`rgba(${INK},.85)`;g.lineWidth=1.3*dpr;lines.forEach(f=>f(g));
+/* 网点位图按「主题 + 尺寸」缓存：同一图案只算一次，列表重渲染时只做一次 drawImage */
+const DEFAULT_KIND = 'trumpet';
+const artCache = new Map();
+const CACHE_MAX = 48;
+
+function motifMask(kind, w, h) {
+  const m = document.createElement('canvas');
+  m.width = w; m.height = h;
+  const mg = m.getContext('2d'), lines = [];
+  const draw = kinds[kind];
+  if (draw) {
+    try { draw(mg, w, h, lines); return { mg, lines }; }
+    catch (err) { console.warn('motif "' + kind + '" failed, using default', err); }
+    mg.clearRect(0, 0, w, h);
+    lines.length = 0;
+  }
+  kinds[DEFAULT_KIND](mg, w, h, lines);
+  return { mg, lines };
+}
+
+function paint(kind, w, h, dpr) {
+  const key = kind + '@' + w + 'x' + h + '@' + dpr;
+  const hit = artCache.get(key);
+  if (hit) return hit;
+  const { mg, lines } = motifMask(kind, w, h);
+  const out = document.createElement('canvas');
+  out.width = w; out.height = h;
+  const data = mg.getImageData(0, 0, w, h).data, g = out.getContext('2d');
+  const step = Math.max(1.8 * dpr, w / (w < 160 ? 34 : 105)), ang = .35, c = Math.cos(ang), s = Math.sin(ang);
+  g.fillStyle = `rgba(${INK},.88)`;
+  const D = Math.hypot(w, h);
+  for (let u = -D; u < D; u += step) for (let v = -D; v < D; v += step) {
+    const x = Math.round(u * c - v * s + w / 2), y = Math.round(u * s + v * c + h / 2);
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const a = data[(y * w + x) * 4 + 3] / 255; if (a < .04) continue;
+    const r = step * .5 * Math.sqrt(a) * (.85 + Math.random() * .3);
+    g.beginPath(); g.arc(x + (Math.random() - .5) * .6, y, r, 0, 7); g.fill();
+  }
+  g.lineCap = 'round'; g.strokeStyle = `rgba(${INK},.85)`; g.lineWidth = 1.3 * dpr; lines.forEach(f => f(g));
+  if (artCache.size >= CACHE_MAX) artCache.clear();
+  artCache.set(key, out);
+  return out;
+}
+
+function halftone(cv) {
+  if (!cv) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+  if (!w || !h) return;
+  cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, w, h);
+  g.drawImage(paint(cv.dataset.kind, w, h, dpr), 0, 0);
 }
 
 return { kinds, halftone };
@@ -202,6 +238,8 @@ function motifFor(e) {
   return { kind: f[0], cap: f[1] };
 }
 EPS.forEach(e => { const m = motifFor(e); e.motif = m.kind; e.motifCap = m.cap; });
+const capFig = document.getElementById('capFig');
+if (capFig) capFig.textContent = `FIG. ${LATEST.no} — ${LATEST.motifCap}`;
 
 function pick6() {
   const a = EPS.slice();
@@ -226,8 +264,8 @@ function renderCards() {
     const pad = String(e.no).padStart(3, '0');
     card.innerHTML =
       '<div class="jk"><div class="vn" style="--c:' + LABEL_COLORS[i % LABEL_COLORS.length] + '"></div>' +
-      '<div class="sl"><canvas data-kind="' + e.motif + '"></canvas><span class="no mono">' + pad + '</span><span class="lp mono">LP · 33⅓</span></div></div>' +
-      '<small class="mono">' + pad + ' · ' + e.date + '</small><h3></h3><div class="pl">Fig. ' + e.no + ' — ' + e.motifCap + '</div>';
+      '<div class="sl"><canvas data-kind="' + e.motif + '" aria-hidden="true"></canvas><span class="no mono">' + pad + '</span><span class="lp mono">LP · 33⅓</span></div></div>' +
+      '<small class="mono">' + pad + ' · ' + e.date + '</small><h3 lang="ja"></h3><div class="pl">Fig. ' + e.no + ' — ' + e.motifCap + '</div>';
     card.querySelector('h3').textContent = e.title;
     card.addEventListener('click', () => openEpisode(e));
     card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openEpisode(e); } });

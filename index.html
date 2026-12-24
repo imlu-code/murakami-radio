@@ -6,56 +6,67 @@
 <title>村上RADIO · 全 95 回节目索引 — MURAKAMI RADIO</title>
 <meta name="description" content="村上春樹主持的 TOKYO FM 节目「村上RADIO」全部 95 回索引，附官方详情页跳转与 B 站整期播放器。每一回配一张代码绘制的网点封面。">
 <meta name="theme-color" content="#e4e8e6">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=108">
-<link rel="stylesheet" href="assets/style.css?v=108">
+<link rel="canonical" href="https://mradio.bbroot.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MURAKAMI RADIO">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="村上RADIO · 全 95 回节目索引">
+<meta property="og:description" content="村上春樹主持的 TOKYO FM 节目「村上RADIO」全部 95 回索引，附官方详情页跳转与 B 站整期播放器。每一回配一张代码绘制的网点封面。">
+<meta property="og:url" content="https://mradio.bbroot.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="村上RADIO · 全 95 回节目索引">
+<meta name="twitter:description" content="村上春樹主持的 TOKYO FM 节目「村上RADIO」全部 95 回索引，附官方详情页跳转与 B 站整期播放器。每一回配一张代码绘制的网点封面。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=109">
+<link rel="stylesheet" href="assets/style.css?v=109">
 </head>
 <body>
 
-<nav class="top wrap mono"><span>MURAKAMI RADIO</span><span class="top-r"><span class="top-freq">TOKYO FM 80.0 MHz · 全九十五回</span><button id="lights" class="lights" type="button" aria-pressed="false" title="关灯模式">☾ 关灯</button></span></nav>
+<nav class="top wrap mono"><span>MURAKAMI RADIO</span><span class="top-r"><span class="top-freq" lang="ja">TOKYO FM 80.0 MHz · 全九十五回</span><button id="lights" class="lights" type="button" aria-pressed="false" aria-label="切换关灯模式" title="关灯模式">☾ 关灯</button></span></nav>
 
 <!-- 扉页：网点钢琴（虚）+ 写实唱机（实） -->
 <header class="hero wrap" id="hero">
   <canvas class="flower" data-kind="grand" aria-hidden="true"></canvas>
   <div class="copy">
-    <small class="mono">村上春樹のラジオ番組 · 毎月最終日曜 19:00</small>
-    <h1>村上RADIO</h1>
+    <small class="mono" lang="ja">村上春樹のラジオ番組 · 毎月最終日曜 19:00</small>
+    <h1 lang="ja">村上RADIO</h1>
     <span class="en mono">LETTERS FROM A RECORD SHELF</span>
     <p>每月最后一个周日，十九点。<br>一个小说家，从唱片柜里<br>挑出几张唱片，慢慢地聊。</p>
     <a class="hero-listen mono" href="#listen">在本页收听 —</a>
-    <p class="stats mono"><span><b>95</b> 回</span><span><b>94</b> 回免费整期</span><span>2018 — 2026</span></p>
+    <p class="stats mono"><span><b id="statTotal"></b> 回</span><span><b id="statFree"></b> 回免费整期</span><span id="statRange"></span></p>
   </div>
   <div class="deck3d" id="deck3d">
     <canvas id="heroScene" aria-hidden="true"></canvas>
     <canvas class="hero-fallback" data-kind="record" aria-hidden="true"></canvas>
-    <p class="cap mono">FIG. 95 — ホワイト・アルバム<br>33⅓ RPM · SIDE A</p>
+    <p class="cap mono" lang="ja"><span id="capFig"></span><br>33⅓ RPM · SIDE A</p>
     <div class="knob mono"><span id="st">放下唱针</span><button id="tg" type="button" aria-label="放下唱针（播放）">▶</button></div>
   </div>
 </header>
 
 <!-- 收听台 -->
-<section class="listen wrap" id="listen" aria-label="收听">
+<section class="listen wrap" id="listen" aria-labelledby="listen-h">
+  <h2 id="listen-h" class="sr-only">收听</h2>
   <div class="mini mono">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span id="audioState" class="mini-title">放下唱针开始收听</span>
-    <span id="nowTitle" hidden>第 95 回 · ホワイト・アルバム、ほぼ半分カバー</span><span id="nowMeta" hidden></span>
-    <a id="nowBili" class="mini-btn" href="https://www.bilibili.com/video/BV1JL11zfE9c/" target="_blank" rel="noopener" title="B 站原页">↗</a>
-    <button id="audioReveal" class="mini-btn" type="button" aria-expanded="false">小窗 ▾</button>
+    <span id="nowTitle" lang="ja" hidden></span><span id="nowMeta" hidden></span>
+    <a id="nowBili" class="mini-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener" title="B 站原页" aria-label="在 B 站打开本回原页">↗</a>
+    <button id="audioReveal" class="mini-btn" type="button" aria-expanded="false" aria-label="展开或收起小窗播放器">小窗 ▾</button>
     <div class="player-shell mini-hidden" id="playerShell">
-      <iframe id="episodeFrame" title="村上RADIO 整期播放器" loading="lazy" src="https://player.bilibili.com/player.html?bvid=BV1JL11zfE9c&page=1&high_quality=1&danmaku=0&autoplay=0&muted=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
+      <iframe id="episodeFrame" title="村上RADIO 整期播放器" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
   </div>
-  <span id="archiveCount" hidden>94</span>
+  <span id="archiveCount" hidden></span>
 </section>
 
 <!-- 随机六张 -->
 <section class="picks wrap" aria-labelledby="picks-h">
-  <div class="sec mono"><b id="picks-h">随机六张</b><button id="shuffle" class="shuf" type="button" aria-label="换一批" title="换一批">↻</button></div>
+  <div class="sec mono"><h2 id="picks-h">随机六张</h2><button id="shuffle" class="shuf" type="button" aria-label="换一批" title="换一批">↻</button></div>
   <div class="cards" id="cards"></div>
 </section>
 
 <!-- 刻度盘 -->
 <div class="dialzone wrap">
-  <div id="dialHost" aria-label="节目时间轴"></div>
+  <div id="dialHost" role="group" aria-label="节目时间轴"></div>
 </div>
 
 <!-- 目次工具条 -->
@@ -66,13 +77,13 @@
       <input id="q" type="search" placeholder="找找哪一回…" aria-label="搜索节目">
     </label>
     <div class="chips" id="years" role="group" aria-label="按年份筛选"></div>
-    <button id="sort" class="sort-btn mono" type="button">新 → 旧</button>
+    <button id="sort" class="sort-btn mono" type="button" aria-pressed="true">新 → 旧</button>
     <span id="count" class="count mono" aria-live="polite"></span>
   </div>
 </div>
 
 <main class="wrap">
-  <div class="sec mono"><b>目次</b><span>ALL 95 PROGRAMS</span></div>
+  <div class="sec mono"><h2>目次</h2><span id="listStamp"></span></div>
   <ol id="list" class="list"></ol>
   <p id="empty" class="empty" hidden>この回は見つからないみたい。换个关键词，或者按年份筛选试试。</p>
   <noscript><p class="empty">需要启用 JavaScript 才能显示节目列表。</p></noscript>
@@ -89,8 +100,8 @@
   <p class="colophon-sign mono">深夜の周波数で、いい歌に出会うように。</p>
 </footer>
 
-<script src="assets/app.js?v=108"></script>
-<script src="assets/art.js?v=108"></script>
-<script type="module" src="assets/hero-scene.js?v=108"></script>
+<script src="assets/app.js?v=109"></script>
+<script src="assets/art.js?v=109"></script>
+<script type="module" src="assets/hero-scene.js?v=109"></script>
 </body>
 </html>
